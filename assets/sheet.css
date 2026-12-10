@@ -459,6 +459,8 @@ pre.code b { color: var(--ink); font-weight: 600; }
 .oath p { margin: 0; }
 .oath p + p { margin-top: 10px; }
 
+.ctitle { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; color: var(--ink); }
+
 /* numbered sources, each line long enough to check                     */
 .refs { margin: 0; padding-left: 26px; display: grid; gap: 12px; }
 .refs li {
