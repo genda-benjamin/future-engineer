@@ -234,12 +234,42 @@ figure { margin: 0; }
 .spec th:last-child, .spec td:last-child { padding-right: 0; }
 .spec .num { color: var(--accent); font-weight: 600; white-space: nowrap; }
 
-/* the contents register: keep status and date on one line */
-.reg td:nth-child(4), .reg td:nth-child(5) { white-space: nowrap; }
+/* the entry on the cover: one whole sheet behind one link */
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  text-decoration: none;
+  transition: background .18s ease, border-color .18s ease;
+}
+.entry:hover, .entry:focus-visible { background: var(--accent-wash); border-color: var(--accent); }
+.entry__n { font: 600 11px/1.6 var(--mono); letter-spacing: .1em; color: var(--accent); }
+.entry__t b { display: block; font-size: 15px; color: var(--ink); letter-spacing: -.01em; }
+.entry__t span {
+  display: block;
+  margin-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+.entry__go {
+  font: 500 9.5px/1.6 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.entry:hover .entry__go, .entry:focus-visible .entry__go { color: var(--accent); }
+@media (max-width: 560px) {
+  .entry { grid-template-columns: auto 1fr; }
+  .entry__go { grid-column: 2; }
+}
 
-/* wide tables scroll on a phone instead of clipping the last column */
-.tbl-wrap { overflow-x: auto; max-width: 100%; }
-.tbl-wrap > .reg { min-width: 540px; }
 .body > section { min-width: 0; }
 
 code {

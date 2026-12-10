@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sheet 00 — Contents · EENG portfolio</title>
-<meta name="description" content="An engineering portfolio kept as drawings: two finished sheets, one queued, and the method that turns a netlist, a CSV and a C test suite into pages you can print.">
+<title>B. G. Genda — engineering work, drawn</title>
+<meta name="description" content="An electrical and electronic engineering portfolio kept as drawing sheets: the schematic, the netlist, the measured plot and the revision history of one project at a time.">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/sheet.css">
 <link rel="stylesheet" href="assets/schematic.css">
@@ -15,210 +15,72 @@
   <div class="sheet__inner">
 
     <header class="sheet__head">
-      <span><b>SHEET 00</b> <span aria-hidden="true">/</span> <span class="stamp">CONTENTS · YEAR 1 → 2</span></span>
-      <span>EENG PORTFOLIO <span aria-hidden="true">·</span> REV A <span aria-hidden="true">·</span> 2026-12-10</span>
+      <span><b>COVER</b> <span aria-hidden="true">/</span> <span class="stamp">B. G. GENDA · EEE</span></span>
+      <span>PORTFOLIO <span aria-hidden="true">·</span> REV A <span aria-hidden="true">·</span> 2026-12-10</span>
     </header>
 
-    <p class="kicker">Index — three sheets, one method</p>
-    <h1 class="sheet__title" id="title">An engineering portfolio kept as drawings.</h1>
+    <p class="kicker">Chuka University · Electrical &amp; Electronic Engineering</p>
+    <h1 class="sheet__title" id="title">I keep my engineering work as drawings.</h1>
     <p class="sheet__sub">
-      First year gave me the vocabulary — Ohm, KCL, charge, a unit that has to cancel.
-      Second year gave me the tools — a solver, a compiler, a lab bench. These sheets are where the
-      two meet: every number on them comes from a file in this repository, and the file is listed
-      with the number.
+      I am Benjamin Genda, an electrical and electronic engineering student. This is not a gallery of
+      finished things — it is the working record of them: the circuit I drew, the netlist I ran, the
+      export I had to cut down, and the sheet where the numbers finally agree. One project, drawn the
+      way a draughtsman would: a schematic, a title block, a revision table, a scale.
     </p>
 
-    <!-- ------------------------------------------------------- the set -->
+    <!-- ------------------------------------------------------- the work -->
     <div class="body">
-      <section aria-labelledby="s-set">
-        <h2 class="sec__h" id="s-set"><span class="sec__n">01</span> The set</h2>
+      <section aria-labelledby="s-work">
+        <h2 class="sec__h" id="s-work"><span class="sec__n">01</span> The work</h2>
 
-        <div class="tbl-wrap">
-        <table class="spec reg">
-          <thead>
-            <tr>
-              <th scope="col">Sheet</th>
-              <th scope="col">Title</th>
-              <th scope="col">Source artefact</th>
-              <th scope="col">Status</th>
-              <th scope="col">Date</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a class="lnk" href="projects/rectifier.html">01</a></td>
-              <td><a class="lnk" href="projects/rectifier.html">Half-wave rectifier with an LC filter</a></td>
-              <td>LTspice .tran · 544,886 samples</td>
-              <td>built · rev C</td>
-              <td class="num">2026-12-05</td>
-            </tr>
-            <tr>
-              <td><a class="lnk" href="projects/cdi.html">02</a></td>
-              <td><a class="lnk" href="projects/cdi.html">CDI performance calculator</a></td>
-              <td>C engine · 4 unit tests</td>
-              <td>built · rev B</td>
-              <td class="num">2026-12-01</td>
-            </tr>
-            <tr>
-              <td>03</td>
-              <td>RLC series resonance</td>
-              <td>lab table · practical column empty</td>
-              <td>queued</td>
-              <td>—</td>
-            </tr>
-          </tbody>
-        </table>
-        </div>
-
-        <p class="fig__cap" style="margin-top:12px">
-          <b>NOTE</b>
-          <span>Sheet 03 is queued on purpose. The bench numbers were never written down, and a
-            resonance curve drawn from theory alone would be a picture of a formula, not a measurement.
-            It waits for the retake.</span>
-        </p>
+        <a class="entry" href="projects/rectifier.html">
+          <span class="entry__n">01</span>
+          <span class="entry__t">
+            <b>Half-wave rectifier with an LC filter</b>
+            <span>15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz — and the 49-second recording
+              of the simulation being probed, with every number on the sheet traceable to the export.</span>
+          </span>
+          <span class="entry__go">Open sheet →</span>
+        </a>
       </section>
     </div>
 
-    <!-- ------------------------------------------------------- method -->
-    <div class="body">
-      <section aria-labelledby="s-how">
-        <h2 class="sec__h" id="s-how"><span class="sec__n">02</span> How a sheet is made</h2>
-
-        <svg class="bd" viewBox="0 0 960 300" role="img" aria-labelledby="m-t m-d">
-          <title id="m-t">From capture to printed sheet</title>
-          <desc id="m-d">Five stages. One: capture, an LTspice simulation, a lab table or a C test suite.
-          Two: reduce, a Python script that turns a 27 megabyte export into 600 and 900 committed points
-          plus a JSON file of measured numbers. Three: draw, a Python script that writes SVG geometry by
-          hand. Four: sheet, HTML and CSS with five fixed sections and a title block. Five: check, in a
-          browser, in light and dark, down to 390 pixels, with every file UTF-8 and free of a byte order mark.</desc>
-
-          <defs>
-            <marker id="iar" viewBox="0 0 10 10" refX="9.5" refY="5"
-                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path class="arw" d="M0 0 L10 5 L0 10 Z"/>
-            </marker>
-          </defs>
-
-          <text class="ttl" x="24" y="26">A · FROM CAPTURE TO SHEET</text>
-          <text class="ttl" x="936" y="26" text-anchor="end">FIVE STAGES · NOTHING SKIPPED</text>
-
-          <g class="blk">
-            <rect class="shell" x="24" y="80" width="156" height="126"/>
-            <text class="blk-x" x="40" y="104">01 CAPTURE</text>
-            <text class="blk-t" x="40" y="130">LTSPICE</text>
-            <text class="blk-s" x="40" y="152">schematic</text>
-            <text class="blk-s" x="40" y="169">netlist</text>
-            <text class="blk-s" x="40" y="186">27 MB .tran</text>
-          </g>
-
-          <g class="blk blk--main">
-            <rect class="shell" x="210" y="80" width="156" height="126"/>
-            <text class="blk-x" x="226" y="104">02 REDUCE</text>
-            <text class="blk-t" x="226" y="130">PYTHON</text>
-            <text class="blk-s" x="226" y="152">reduce_data.py</text>
-            <text class="blk-s" x="226" y="169">600 + 900 pts</text>
-            <text class="blk-s" x="226" y="186">stats.json</text>
-          </g>
-
-          <g class="blk">
-            <rect class="shell" x="396" y="80" width="156" height="126"/>
-            <text class="blk-x" x="412" y="104">03 DRAW</text>
-            <text class="blk-t" x="412" y="130">GEN/*.PY</text>
-            <text class="blk-s" x="412" y="152">svgkit.py</text>
-            <text class="blk-s" x="412" y="169">geometry + text</text>
-            <text class="blk-s" x="412" y="186">one style block</text>
-          </g>
-
-          <g class="blk">
-            <rect class="shell" x="582" y="80" width="156" height="126"/>
-            <text class="blk-x" x="598" y="104">04 SHEET</text>
-            <text class="blk-t" x="598" y="130">HTML + CSS</text>
-            <text class="blk-s" x="598" y="152">five sections</text>
-            <text class="blk-s" x="598" y="169">title block</text>
-            <text class="blk-s" x="598" y="186">revision table</text>
-          </g>
-
-          <g class="blk">
-            <rect class="shell" x="768" y="80" width="156" height="126"/>
-            <text class="blk-x" x="784" y="104">05 CHECK</text>
-            <text class="blk-t" x="784" y="130">BROWSER</text>
-            <text class="blk-s" x="784" y="152">light + dark</text>
-            <text class="blk-s" x="784" y="169">390 px</text>
-            <text class="blk-s" x="784" y="186">UTF-8, no BOM</text>
-          </g>
-
-          <path class="conn" d="M180 143 H206" marker-end="url(#iar)"/>
-          <path class="conn" d="M366 143 H392" marker-end="url(#iar)"/>
-          <path class="conn" d="M552 143 H578" marker-end="url(#iar)"/>
-          <path class="conn" d="M738 143 H764" marker-end="url(#iar)"/>
-
-          <text class="note" x="24" y="252">The raw capture never ships.</text>
-          <text class="note" x="24" y="270">Everything after 02 is reproducible from what is committed — clone it, run the scripts, get the same drawing.</text>
-        </svg>
-
-        <p class="fig__cap">
-          <b>FIG. 0.1</b>
-          <span>Sheet 01 is this pipeline end to end. Sheet 02 skips stages 01 and 02 and starts at the
-            C source — the compiler is its own capture.</span>
-        </p>
-      </section>
-    </div>
-
-    <!-- ------------------------------------------------------- sources -->
-    <div class="body">
-      <section aria-labelledby="s-src">
-        <h2 class="sec__h" id="s-src"><span class="sec__n">03</span> Source material</h2>
-
-        <table class="spec">
-          <thead>
-            <tr><th scope="col">Artefact</th><th scope="col">Kind</th><th scope="col">Feeds</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>AutoCad/rectifier_lc.cir</td><td>LTspice netlist, 4 kB</td><td>Sheet 01</td></tr>
-            <tr><td>AutoCad/rectifier_data.txt</td><td>.tran export, 544,886 rows</td><td>Sheet 01</td></tr>
-            <tr><td>AutoCad/rectification.mp4</td><td>screen capture, 0:49</td><td>Sheet 01 · fig 1.3</td></tr>
-            <tr><td>CDI/engine.c, test.c</td><td>C engine, 4 tests</td><td>Sheet 02</td></tr>
-            <tr><td>Circuit Analysis/Table of Results.docx</td><td>lab table, values blank</td><td>Sheet 03, queued</td></tr>
-            <tr><td>Chemistry · Physics · Math · Matlab · AutoCAD</td><td>first-year coursework</td><td>the vocabulary</td></tr>
-            <tr><td>Physical Electronics · Circuit Analysis · EM Fields · Materials</td><td>core coursework</td><td>the method</td></tr>
-          </tbody>
-        </table>
-      </section>
-    </div>
-
-    <!-- ------------------------------------------------------- notes -->
+    <!-- ------------------------------------------------------- motives -->
     <div class="body cols-2-even">
-      <section aria-labelledby="s-notes">
-        <h2 class="sec__h" id="s-notes"><span class="sec__n">04</span> Design notes</h2>
+      <section aria-labelledby="s-why">
+        <h2 class="sec__h" id="s-why"><span class="sec__n">02</span> Why like this</h2>
         <ol class="notes">
-          <li><strong>Five sections, always.</strong>
-            Schematic, data, plot, notes, revisions. Two projects this different can still be read
-            side by side because they are laid out the same way.</li>
-          <li><strong>A number has a file behind it.</strong>
-            <code>data/rectifier_stats.json</code> is where 7.75 V comes from. If the sheet and the
-            JSON ever disagree, the sheet is wrong.</li>
-          <li><strong>No framework, no JavaScript.</strong>
-            HTML, CSS and SVG. It will open in ten years on a phone in a corridor, and it prints
-            without a plugin.</li>
-          <li><strong>Print is the medium, not the fallback.</strong>
-            A4, a title block, a revision table. A sheet that only works on a screen is a slideshow.</li>
+          <li><strong>Simulate before you solder.</strong>
+            A 100 mH inductor cost this circuit half its peak voltage. That is a thing you can see
+            in a <code>.tran</code> in an evening, long before a bench and a meter are available.</li>
+          <li><strong>A number should have a file behind it.</strong>
+            Every figure here comes from something committed to the repository. If the sheet and the
+            export ever disagree, the sheet is wrong.</li>
+          <li><strong>A drawing is an argument.</strong>
+            The axes you choose, the interval you shade, the ripple you refuse to smooth over — those
+            are engineering decisions. A screenshot of a plot window hides them.</li>
+          <li><strong>Finish one thing properly.</strong>
+            A complete sheet with a revision table is worth more than five half-started folders.
+            The next project gets its own sheet when it earns one.</li>
         </ol>
       </section>
 
-      <section aria-labelledby="s-rev">
-        <h2 class="sec__h" id="s-rev"><span class="sec__n">05</span> Revision history</h2>
+      <section aria-labelledby="s-notes">
+        <h2 class="sec__h" id="s-notes"><span class="sec__n">03</span> Notes</h2>
+
         <table class="spec">
-          <thead>
-            <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr>
-          </thead>
           <tbody>
-            <tr><td>A</td><td>2026-12-10</td><td>content sheet, three registers</td></tr>
+            <tr><td>Reading a sheet</td><td>Schematic · data · plot · notes · revisions</td></tr>
+            <tr><td>Rebuild a figure</td><td><code>python gen/rectifier.py</code></td></tr>
+            <tr><td>Open it locally</td><td><code>python -m http.server 8124</code></td></tr>
+            <tr><td>Raw export</td><td>27 MB, not committed — reduced to 2,400 pts</td></tr>
+            <tr><td>Recording</td><td><a class="lnk" href="https://youtu.be/UNHDCq-lRsA">youtu.be/UNHDCq-lRsA</a></td></tr>
           </tbody>
         </table>
 
         <div class="callout" style="margin-top:16px">
-          <b>Next:</b> sheet 03, the RLC curve. It needs a second afternoon at the bench with a
-          signal generator and a multimeter that agrees with it.
+          <b>Everything is static.</b> HTML, CSS and SVG, no framework and no JavaScript. It should
+          still open in ten years, and it prints to A4 without a plugin.
         </div>
       </section>
     </div>
@@ -226,7 +88,7 @@
     <footer class="tb" aria-label="Drawing title block">
       <div>
         <span class="tb__k">Project</span>
-        <span class="tb__v">EENG portfolio</span>
+        <span class="tb__v">Engineering portfolio</span>
       </div>
       <div>
         <span class="tb__k">Drawn by</span>
@@ -242,16 +104,11 @@
       </div>
       <div>
         <span class="tb__k">Sheet</span>
-        <span class="tb__v accent">00 / 03</span>
+        <span class="tb__v accent">00 / 01</span>
       </div>
     </footer>
   </div>
 </main>
-
-<nav class="pagefoot no-print" aria-label="Sheet navigation">
-  <span>Contents · 3 sheets</span>
-  <span>Next · <a href="projects/rectifier.html">Sheet 01 · rectifier</a></span>
-</nav>
 
 </body>
 </html>
