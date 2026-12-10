@@ -24,6 +24,50 @@ body {
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* ------------------------------------------------------------- tab strip
+   A drawing set has dividers. These are the dividers: two tabs sitting on
+   the top edge of the sheet, cut out of the same paper.                   */
+.stack {
+  width: min(var(--sheet-w), 100%);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.stack > .sheet { width: 100%; }
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-left: 10px;
+  position: relative;
+  z-index: 2;
+}
+.tab {
+  position: relative;
+  margin-bottom: -1.5px;
+  padding: 7px 14px 8px;
+  border: 1.5px solid var(--ink);
+  border-bottom: 0;
+  background: var(--paper-2);
+  font: 600 9px/1 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-decoration: none;
+}
+.tab:hover, .tab:focus-visible { color: var(--accent); }
+.tab.is-current { background: var(--paper); color: var(--ink); }
+.tab.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--paper);
+}
+
 /* an inline cross-reference between sheets */
 .lnk {
   color: var(--accent);
@@ -233,6 +277,7 @@ figure { margin: 0; }
 .spec td:first-child { color: var(--ink); font-weight: 600; }
 .spec th:last-child, .spec td:last-child { padding-right: 0; }
 .spec .num { color: var(--accent); font-weight: 600; white-space: nowrap; }
+.spec .nowrap { white-space: nowrap; }
 
 /* the entry on the cover: one whole sheet behind one link */
 .entry {
@@ -268,6 +313,78 @@ figure { margin: 0; }
 @media (max-width: 560px) {
   .entry { grid-template-columns: auto 1fr; }
   .entry__go { grid-column: 2; }
+}
+
+/* ------------------------------------------------------------- project list
+   One row per sheet. Generated from data/projects.csv, so the page stays
+   readable at ten entries or ten thousand: no cards, no hover previews,
+   nothing that has to load before the text.                               */
+.pgroup {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 26px 0 10px;
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.pgroup:first-of-type { margin-top: 4px; }
+.pgroup .pgroup__n { color: var(--accent); }
+.pgroup::after { content: ""; flex: 1; height: 1px; background: var(--rule-soft); }
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 18px;
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.jump a {
+  color: var(--ink-2);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 3px;
+}
+.jump a:hover, .jump a:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+.plist { list-style: none; margin: 0; padding: 0; }
+.plist li { border-bottom: 1px solid var(--rule-soft); }
+.plist a {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: 4px 18px;
+  align-items: baseline;
+  padding: 13px 6px 14px;
+  text-decoration: none;
+  transition: background .16s ease;
+}
+.plist a:hover, .plist a:focus-visible { background: var(--accent-wash); }
+.pnum { font: 600 10px/1.7 var(--mono); letter-spacing: .08em; color: var(--ink-3); }
+.plist a:hover .pnum, .plist a:focus-visible .pnum { color: var(--accent); }
+.ptitle { font-size: 15.5px; line-height: 1.35; color: var(--ink); letter-spacing: -.012em; }
+.psum {
+  display: block;
+  margin-top: 5px;
+  max-width: 72ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.pmeta {
+  font: 500 9px/1.7 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .plist a { grid-template-columns: 40px 1fr; }
+  .pmeta { grid-column: 2; text-align: left; }
+  .psum { max-width: none; }
 }
 
 .body > section { min-width: 0; }
@@ -325,6 +442,34 @@ pre.code b { color: var(--ink); font-weight: 600; }
   color: var(--ink-2);
 }
 .callout b { color: var(--ink); }
+
+/* ------------------------------------------------------------- commitment
+   An adopted text, set large and left alone: no box inside the box, the
+   rule at the left doing the framing.                                     */
+.oath {
+  margin: 14px 0 0;
+  padding: 6px 0 6px 20px;
+  border-left: 2px solid var(--accent);
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.55;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.oath p { margin: 0; }
+.oath p + p { margin-top: 10px; }
+
+/* numbered sources, each line long enough to check                     */
+.refs { margin: 0; padding-left: 26px; display: grid; gap: 12px; }
+.refs li {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.refs li::marker { font: 600 10px/1.6 var(--mono); letter-spacing: .1em; color: var(--accent); }
+.refs b { color: var(--ink); }
 
 /* ------------------------------------------------------------- title block */
 .tb {

@@ -1,0 +1,2 @@
+id,year,date,title,file,summary,meta
+001,2026,2026-12-10,Half-wave rectifier with an LC filter,rectifier.html,"15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz — a 100 mH inductor dividing the fundamental, found in a .tran.","LTSPICE · POWER · REV C"

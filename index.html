@@ -12,6 +12,13 @@
 </head>
 <body>
 
+<div class="stack">
+  <nav class="tabs no-print" aria-label="Sections">
+    <a class="tab is-current" href="./" aria-current="page">Cover</a>
+    <a class="tab" href="projects/">Projects</a>
+    <a class="tab" href="commitment.html">Commitment</a>
+  </nav>
+
 <main class="sheet" aria-labelledby="title">
   <div class="sheet__inner">
 
@@ -38,8 +45,8 @@
           <span class="entry__n">01</span>
           <span class="entry__t">
             <b>Half-wave rectifier with an LC filter</b>
-            <span>15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz — and the 49-second recording
-              of the simulation being probed, with every number on the sheet traceable to the export.</span>
+            <span>15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz, with every number on the
+              sheet traceable to the export it came from.</span>
           </span>
           <span class="entry__go">Open sheet →</span>
         </a>
@@ -47,7 +54,7 @@
     </div>
 
     <!-- ------------------------------------------------------- motives -->
-    <div class="body cols-2-even">
+    <div class="body">
       <section aria-labelledby="s-why">
         <h2 class="sec__h" id="s-why"><span class="sec__n">02</span> Why like this</h2>
         <ol class="notes">
@@ -64,25 +71,6 @@
             A complete sheet with a revision table is worth more than five half-started folders.
             The next project gets its own sheet when it earns one.</li>
         </ol>
-      </section>
-
-      <section aria-labelledby="s-notes">
-        <h2 class="sec__h" id="s-notes"><span class="sec__n">03</span> Notes</h2>
-
-        <table class="spec">
-          <tbody>
-            <tr><td>Reading a sheet</td><td>Schematic · data · plot · notes · revisions</td></tr>
-            <tr><td>Rebuild a figure</td><td><code>python gen/rectifier.py</code></td></tr>
-            <tr><td>Open it locally</td><td><code>python -m http.server 8124</code></td></tr>
-            <tr><td>Raw export</td><td>27 MB, not committed — reduced to 2,400 pts</td></tr>
-            <tr><td>Recording</td><td><a class="lnk" href="https://youtu.be/UNHDCq-lRsA">youtu.be/UNHDCq-lRsA</a></td></tr>
-          </tbody>
-        </table>
-
-        <div class="callout" style="margin-top:16px">
-          <b>Everything is static.</b> HTML, CSS and SVG, no framework and no JavaScript. It should
-          still open in ten years, and it prints to A4 without a plugin.
-        </div>
       </section>
     </div>
 
@@ -110,6 +98,7 @@
     </footer>
   </div>
 </main>
+</div>
 
 </body>
 </html>

@@ -9,11 +9,10 @@ Live: **https://genda-benjamin.github.io/future-engineer/**
 
 | | Page | What it holds |
 |---|---|---|
-| 00 | `index.html` | cover: who, why the work is drawn, how to read a sheet |
+| 00 | `index.html` | cover: who, why the work is drawn |
+| — | `projects/index.html` | the list — one row per finished project, newest first, generated from `data/projects.csv` |
 | 01 | `projects/rectifier.html` | half-wave rectifier with an LC filter — schematic, netlist, waveform, notes, revisions |
-
-Sheet 01 also carries a 49-second recording of the simulation, unlisted on YouTube:
-<https://youtu.be/UNHDCq-lRsA>
+| — | `commitment.html` | adopted commitments, fully cited (first: the Hippocratic Oath for Scientists, Engineers, and Executives) |
 
 ## The shape of a sheet
 
@@ -29,12 +28,15 @@ Five sections, always, in this order:
 
 ```
 index.html                 cover
+commitment.html            adopted commitments, cited
+projects/index.html        generated project list (do not hand-edit the list block)
 projects/rectifier.html    sheet 01
 assets/tokens.css          paper, ink, accent — light and dark in one file
 assets/sheet.css           sheet frame, layout, title block, print
 assets/schematic.css       the drawing language: wires, parts, arrows
 assets/gen/rectifier.svg   generated figure — do not hand-edit
 assets/gen/rectification.png  poster frame cut from the recording
+data/projects.csv          the project register the list is generated from
 data/*.csv, stats.json     the reduced data the sheet quotes
 gen/*.py                   the scripts that write assets/gen/*
 ```
@@ -44,6 +46,7 @@ gen/*.py                   the scripts that write assets/gen/*
 ```bash
 python gen/reduce_data.py path/to/rectifier_data.txt   # 27 MB export -> data/*.csv + stats.json
 python gen/rectifier.py                                # data/*.csv   -> assets/gen/rectifier.svg
+python gen/projects.py                                 # data/projects.csv -> projects/index.html list
 python -m http.server 8124                             # open http://127.0.0.1:8124/
 ```
 
