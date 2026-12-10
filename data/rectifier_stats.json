@@ -1,0 +1,12 @@
+{
+  "samples": 544886,
+  "raw_mb": 27.2,
+  "v_peak_in": 15.0,
+  "vdc": 7.75,
+  "vpp": 0.915,
+  "vmax": 8.14,
+  "vmin": 7.22,
+  "settle_ms": 30.7,
+  "f_ripple": 50.0,
+  "ratio": 0.517
+}

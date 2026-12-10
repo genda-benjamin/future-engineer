@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet 02 — CDI performance calculator · Future Engineer</title>
+<meta name="description" content="A capacitive deionization calculator: a memory-safe C engine, four validation gates, and a stateless web front end that draws what the engine computes.">
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/sheet.css">
+<link rel="stylesheet" href="../assets/schematic.css">
+</head>
+<body>
+
+<main class="sheet" aria-labelledby="title">
+  <div class="sheet__inner">
+
+    <header class="sheet__head">
+      <span><b>SHEET 02</b> <span aria-hidden="true">/</span> <span class="stamp">YEAR 2 · CDI PROJECT</span></span>
+      <span>DESALINATION ENGINE <span aria-hidden="true">·</span> REV A <span aria-hidden="true">·</span> 2026-12-01</span>
+    </header>
+
+    <p class="kicker">Fig. 2 — where the number is allowed to exist</p>
+    <h1 class="sheet__title" id="title">A calculator that refuses to compute nonsense.</h1>
+    <p class="sheet__sub">
+      Capacitive deionization pulls salt out of water by pushing charge into porous carbon.
+      The physics is three lines long. The engineering is the four gates that stop those
+      three lines from reporting a negative salt removal as a result.
+    </p>
+
+    <div class="body">
+      <section aria-labelledby="s-arch">
+        <h2 class="sec__h" id="s-arch"><span class="sec__n">01</span> Architecture</h2>
+
+        <svg class="bd" viewBox="0 0 900 420" role="img" aria-labelledby="cd-t cd-d">
+          <title id="cd-t">Data path of the CDI calculator</title>
+          <desc id="cd-d">A CSV row of experiment data enters validate() in engine.c. If it passes the four
+          physical gates it produces a salt adsorption capacity in milligrams per gram and an energy in
+          watt hours, which feed a report and a browser front end. If it fails, the function returns
+          CDI_ERR_INVALID_INPUT and the row is rejected.</desc>
+
+          <defs>
+            <marker id="cdar" viewBox="0 0 10 10" refX="9.5" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arw" d="M0 0 L10 5 L0 10 Z"/>
+            </marker>
+          </defs>
+
+          <text class="ttl" x="24" y="28">A · DATA PATH</text>
+          <text class="ttl" x="884" y="28" text-anchor="end">C ENGINE + STATELESS FRONT END</text>
+
+          <!-- input -->
+          <g class="blk">
+            <rect class="shell" x="24" y="118" width="160" height="124"/>
+            <text class="blk-x" x="40" y="140">INPUT</text>
+            <text class="blk-t" x="40" y="164">CSV ROW</text>
+            <text class="blk-s" x="40" y="186">material · mass g</text>
+            <text class="blk-s" x="40" y="203">c0 → c1  mg/L</text>
+            <text class="blk-s" x="40" y="220">V, I, t</text>
+          </g>
+
+          <!-- validate -->
+          <g class="blk blk--main">
+            <rect class="shell" x="252" y="106" width="196" height="148"/>
+            <text class="blk-x" x="268" y="128">ENGINE.C</text>
+            <text class="blk-t" x="268" y="152">VALIDATE()</text>
+            <text class="blk-s" x="268" y="176">mass &gt; 0</text>
+            <text class="blk-s" x="268" y="194">no negatives</text>
+            <text class="blk-s" x="268" y="212">V, I, t ≥ 0</text>
+            <text class="blk-s" x="268" y="230">c1 &lt; c0</text>
+          </g>
+
+          <!-- outputs -->
+          <g class="blk">
+            <rect class="shell" x="520" y="48" width="150" height="80"/>
+            <text class="blk-x" x="536" y="68">OUT 1</text>
+            <text x="536" y="94" font-family="var(--mono)" font-size="17" font-weight="600"
+                  fill="var(--ink)" class="blk-t">SAC</text>
+            <text class="blk-s" x="536" y="116">mg/g = Δc·V/m</text>
+          </g>
+
+          <g class="blk">
+            <rect class="shell" x="520" y="176" width="150" height="80"/>
+            <text class="blk-x" x="536" y="196">OUT 2</text>
+            <text x="536" y="222" font-family="var(--mono)" font-size="17" font-weight="600"
+                  fill="var(--ink)" class="blk-t">ENERGY</text>
+            <text class="blk-s" x="536" y="244">Wh = V·I·t</text>
+          </g>
+
+          <!-- report -->
+          <g class="blk">
+            <rect class="shell" x="736" y="104" width="148" height="120"/>
+            <text class="blk-x" x="752" y="126">OUTPUT</text>
+            <text class="blk-t" x="752" y="150">REPORT</text>
+            <text class="blk-s" x="752" y="170">CSV log</text>
+            <text class="blk-s" x="752" y="187">Chart.js</text>
+            <text class="blk-s" x="752" y="204">A4 print</text>
+          </g>
+
+          <!-- failure -->
+          <g class="blk blk--queued">
+            <rect class="shell" x="252" y="318" width="196" height="72"/>
+            <text class="blk-x" x="268" y="340">RETURN</text>
+            <text class="blk-t" x="268" y="364">INVALID INPUT</text>
+            <text class="blk-s" x="268" y="382">code −2 · row rejected</text>
+          </g>
+
+          <!-- connectors -->
+          <path class="conn" d="M184 180 H248" marker-end="url(#cdar)"/>
+          <path class="conn" d="M448 180 H486"/>
+          <path class="conn" d="M486 180 V88 H516" marker-end="url(#cdar)"/>
+          <path class="conn" d="M486 180 V216 H516" marker-end="url(#cdar)"/>
+          <path class="conn" d="M670 88 H700 V140 H732" marker-end="url(#cdar)"/>
+          <path class="conn" d="M670 216 H700 V180 H732" marker-end="url(#cdar)"/>
+          <path class="conn" d="M350 254 V314" marker-end="url(#cdar)" stroke-dasharray="5 4"/>
+
+          <text class="note" x="492" y="174">pass</text>
+          <text class="note" x="358" y="292">fail</text>
+        </svg>
+
+        <p class="fig__cap">
+          <b>FIG. 2.1</b>
+          <span>The browser never computes. Every number on screen is born in <code>engine.c</code>.</span>
+        </p>
+      </section>
+    </div>
+
+    <div class="body cols-2">
+      <section aria-labelledby="s-rec">
+        <h2 class="sec__h" id="s-rec"><span class="sec__n">02</span> The two records</h2>
+        <table class="spec">
+          <thead>
+            <tr><th scope="col">Record</th><th scope="col">c0</th><th scope="col">c1</th>
+                <th scope="col">SAC</th><th scope="col">Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>coconut_01</td><td>1500</td><td>400</td>
+              <td class="num">354.84</td><td>pass</td>
+            </tr>
+            <tr>
+              <td>template</td><td>20</td><td>40</td>
+              <td>−4.00</td><td>rejected</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fig__cap" style="margin-top:10px">
+          <b>NOTE</b>
+          <span>Salinity in mg/L, SAC in mg/g. The second row is the sample line that ships in
+          <code>cdi_experiments.csv</code> — and it is the exact case the engine is built to refuse.</span>
+        </p>
+      </section>
+
+      <section aria-labelledby="s-build">
+        <h2 class="sec__h" id="s-build"><span class="sec__n">03</span> Build</h2>
+<pre class="code">gcc -Wall -Wextra -o cdi_app \
+    main.c engine.c report.c
+gcc -Wall -Wextra -o run_tests \
+    test.c engine.c
+./run_tests
+
+<b>[PASS] test_sac_calculation_success
+[PASS] test_energy_calculation_success
+[PASS] test_division_by_zero_protection
+[PASS] test_thermodynamic_constraint</b></pre>
+      </section>
+    </div>
+
+    <div class="body cols-2-even">
+      <section aria-labelledby="s-notes">
+        <h2 class="sec__h" id="s-notes"><span class="sec__n">04</span> Design notes</h2>
+        <ol class="notes">
+          <li><strong>Validate before you calculate.</strong>
+            A negative SAC means the water got saltier. No formula should be allowed to print
+            that as a result — the function returns <code>−2</code> instead of a plausible lie.</li>
+          <li><strong>SAC is intensive on purpose.</strong>
+            Dividing by electrode mass makes two cells of different size comparable.
+            That is why the unit is mg/g and not mg.</li>
+          <li><strong>Energy in Wh, not joules.</strong>
+            Whoever reads this report is sizing a panel or a battery, and they think in Wh.
+            The unit is a design decision, not a conversion.</li>
+          <li><strong>One implementation, two interfaces.</strong>
+            The CLI and the browser call the same engine. Two copies of a formula drift;
+            one copy cannot.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="s-rev">
+        <h2 class="sec__h" id="s-rev"><span class="sec__n">05</span> Revision history</h2>
+        <table class="spec">
+          <thead>
+            <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A</td><td>2026-12-01</td><td>engine, tests, front end</td></tr>
+            <tr><td>B</td><td class="num">2026-12-10</td><td>sheet layout</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:16px">
+          <b>Next:</b> log a second coconut-shell run at a different voltage. Two points make a
+          curve; one point makes a claim.
+        </div>
+      </section>
+    </div>
+
+    <footer class="tb" aria-label="Drawing title block">
+      <div>
+        <span class="tb__k">Project</span>
+        <span class="tb__v">CDI performance calculator</span>
+      </div>
+      <div>
+        <span class="tb__k">Drawn by</span>
+        <span class="tb__v">B. G. Genda</span>
+      </div>
+      <div>
+        <span class="tb__k">Date</span>
+        <span class="tb__v">2026-12-01</span>
+      </div>
+      <div>
+        <span class="tb__k">Scale</span>
+        <span class="tb__v">1:1</span>
+      </div>
+      <div>
+        <span class="tb__k">Sheet</span>
+        <span class="tb__v accent">02 / 03</span>
+      </div>
+    </footer>
+  </div>
+</main>
+
+<nav class="pagefoot no-print" aria-label="Sheet navigation">
+  <span><a href="rectifier.html">← Sheet 01 · rectifier</a></span>
+  <span>Next · Sheet 03 · RLC resonance (measurement pending)</span>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* ------------------------------------------------------------------
+   tokens.css — the drawing's ink and paper.
+   Change a value here and every sheet follows. That is the point.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light dark;
+
+  /* paper + ink */
+  --surround:   #E6E1D5;
+  --paper:      #F4F1E9;
+  --paper-2:    #EDE9DF;
+  --ink:        #15181C;
+  --ink-2:      #525C66;
+  --ink-3:      #8B939B;
+  --rule:       #BEB6A6;
+  --rule-soft:  #D8D2C4;
+
+  /* drafting grid, drawn behind every sheet */
+  --grid:       rgba(21, 24, 28, .055);
+  --grid-major: rgba(21, 24, 28, .09);
+
+  /* signal colours */
+  --accent:      #B23A0E;   /* measured data, active path, revisions */
+  --accent-wash: rgba(178, 58, 14, .075);
+  --ref:         #1F6F8B;   /* ideal / reference / simulated */
+  --ok:          #2E6B4B;
+
+  /* type */
+  --sans: ui-sans-serif, "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+
+  --sheet-w: 1120px;
+  --hair: 1px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surround:   #0B0E11;
+    --paper:      #12151A;
+    --paper-2:    #171B21;
+    --ink:        #E7E2D6;
+    --ink-2:      #97A1AB;
+    --ink-3:      #6B7681;
+    --rule:       #2C333B;
+    --rule-soft:  #232930;
+
+    --grid:       rgba(231, 226, 214, .045);
+    --grid-major: rgba(231, 226, 214, .07);
+
+    --accent:      #F97316;
+    --accent-wash: rgba(249, 115, 22, .10);
+    --ref:         #5FA8C4;
+  }
+}

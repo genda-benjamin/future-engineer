@@ -1,0 +1,115 @@
+/* ------------------------------------------------------------------
+   schematic.css — the drawing language.
+
+   Everything here is an SVG class, not a colour. Component bodies use
+   fill="var(--paper)" and stroke="currentColor" so the whole drawing
+   re-inks itself when the theme flips. No second set of assets.
+   ------------------------------------------------------------------ */
+
+.sch, .bd {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------ schematic primitives */
+.wire {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.comp {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.node { fill: currentColor; }
+.term { fill: var(--paper); stroke: currentColor; stroke-width: 1.6; }
+.gnd { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+
+/* text inside a drawing */
+.lbl  { font: 11px/1 var(--mono); fill: var(--ink-2); }
+.val  { font: 600 11.5px/1 var(--mono); fill: var(--ink); }
+.ref  { font: 500 9px/1 var(--mono); letter-spacing: .16em; fill: var(--ink-3); }
+.note { font: 10px/1.4 var(--mono); fill: var(--ink-2); }
+
+/* thin annotation leader: a line from the label to the node it talks about */
+.leader { fill: none; stroke: var(--ink-3); stroke-width: .85; }
+.leader-dot { fill: var(--ink-3); }
+
+/* interactive parts ------------------------------------------------- */
+.part { cursor: default; }
+.part .comp, .part .wire { transition: stroke .16s ease, stroke-width .16s ease; }
+.part:hover .comp,
+.part:hover .wire { stroke: var(--accent); stroke-width: 2.6; }
+.part:hover .val  { fill: var(--accent); }
+.part:hover .ref  { fill: var(--accent); }
+
+/* signal flow: a dashed net that drifts in the direction of current */
+@keyframes flow { to { stroke-dashoffset: -24; } }
+.net {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-dasharray: 7 5;
+  animation: flow 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .net { animation: none; } }
+
+/* ------------------------------------------------ block diagram */
+.blk rect.shell {
+  fill: var(--paper-2);
+  stroke: currentColor;
+  stroke-width: 1.25;
+  transition: fill .16s ease, stroke .16s ease;
+}
+.blk .blk-t {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .1em;
+  fill: var(--ink);
+}
+.blk .blk-s { font: 10.5px/1.35 var(--mono); fill: var(--ink-2); }
+.blk .blk-x { font: 9px/1 var(--mono); letter-spacing: .14em; fill: var(--ink-3); }
+.blk .blk-x--hot { fill: var(--accent); }
+.blk--main rect.shell { fill: var(--paper); stroke-width: 2; }
+.blk .blk-me {
+  font: 700 34px/1 var(--mono);
+  letter-spacing: -.02em;
+  fill: var(--ink);
+}
+.blk .blk-num { font: 600 20px/1 var(--mono); fill: var(--accent); }
+.blk--queued rect.shell { fill: none; stroke: var(--ink-3); stroke-dasharray: 5 4; }
+.blk--queued .blk-t { fill: var(--ink-2); }
+.blk--queued .blk-s { fill: var(--ink-3); }
+
+a.blk { text-decoration: none; cursor: pointer; }
+a.blk:hover rect.shell,
+a.blk:focus-visible rect.shell { fill: var(--accent-wash); stroke: var(--accent); stroke-width: 2; }
+a.blk:hover .blk-t, a.blk:focus-visible .blk-t { fill: var(--accent); }
+a.blk:hover .blk-x, a.blk:focus-visible .blk-x { fill: var(--accent); }
+a.blk:hover .conn, a.blk:focus-visible .conn { stroke: var(--accent); }
+
+/* connectors */
+.conn { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: square; }
+.arw  { fill: var(--ink); }
+
+/* shared hardware bus: the thick rail at the bottom of the diagram */
+.bus { fill: none; stroke: currentColor; stroke-width: 3.4; stroke-linecap: round; }
+.bus-tick { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.bus-lbl {
+  font: 500 9.5px/1 var(--mono);
+  letter-spacing: .1em;
+  fill: var(--ink-2);
+  text-anchor: middle;
+}
+
+/* drawing legend */
+.key { font: 9.5px/1 var(--mono); letter-spacing: .1em; fill: var(--ink-3); }
+.key-line { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.key-line--queued { stroke: var(--ink-3); stroke-dasharray: 5 4; }

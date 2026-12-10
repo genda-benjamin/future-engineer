@@ -1,0 +1,12 @@
+# python
+__pycache__/
+*.py[cod]
+
+# local QA harnesses and scratch
+.qa/
+_thumbs/
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store
