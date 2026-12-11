@@ -4,73 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects — B. G. Genda</title>
-<meta name="description" content="Every finished drawing sheet: one row per project, newest first, each linking to a complete record of schematic, data, plot, notes and revisions.">
+<meta name="description" content="The project register of Benjamin G. Genda: every finished drawing sheet, newest first, each linking to a complete record of schematic, data, measured plot, design notes and revisions.">
+<meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/sheet.css">
 <link rel="stylesheet" href="../assets/schematic.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the register</a>
+
 <div class="stack">
   <nav class="tabs no-print" aria-label="Sections">
-    <a class="tab" href="../index.html">Cover</a>
-    <a class="tab is-current" href="./" aria-current="page">Projects</a>
-    <a class="tab" href="../commitment.html">Commitment</a>
+    <a class="tab" href="../index.html"><span class="tab__n">00</span>Cover</a>
+    <a class="tab is-current" href="./" aria-current="page"><span class="tab__n">01</span>Projects</a>
+    <a class="tab" href="../commitment.html"><span class="tab__n">02</span>Commitment</a>
+    <span class="tabs__set" aria-hidden="true">Drawing set · 2026</span>
   </nav>
 
-  <main class="sheet" aria-labelledby="title">
+  <main class="sheet" id="main" aria-labelledby="title">
     <div class="sheet__inner">
 
       <header class="sheet__head">
-        <span><b>INDEX</b> <span aria-hidden="true">/</span> <span class="stamp">PROJECTS</span></span>
-        <span>NEWEST FIRST <span aria-hidden="true">·</span> REV A <span aria-hidden="true">·</span> 2026-12-10</span>
+        <span class="sheet__brand">
+          <span class="sheet__mark" aria-hidden="true">BG</span>
+          <span class="sheet__name">
+            <b>Benjamin G. Genda</b>
+            <span>Electrical &amp; Electronic Engineering · Chuka University</span>
+          </span>
+        </span>
+        <span class="sheet__meta">
+          <span><b>Projects</b> <span aria-hidden="true">/</span> 01</span>
+          <span class="stamp">Rev B · 2026-12-11</span>
+        </span>
       </header>
 
-      <p class="kicker">Every finished sheet, in one place</p>
-      <h1 class="sheet__title" id="title">Projects, newest first.</h1>
-      <p class="sheet__sub">
-        A sheet is listed here only when it is finished: the schematic, the data behind it, the
-        measured plot, the notes and the revision table. One row per project, one link per row.
-        The list is generated from the repository rather than typed, so it cannot quietly drift
-        out of step with the work.
-      </p>
+      <section class="hero" aria-labelledby="title">
+        <p class="kicker">Register · 2026</p>
+        <h1 class="sheet__title" id="title">The register.</h1>
+        <p class="sheet__sub">
+          A sheet is listed here only when it is finished: the schematic, the data behind it, the
+          measured plot, the design notes and the revision table. One row per project, one link per
+          row. The list is generated from <code>data/projects.csv</code>, so it cannot quietly drift
+          out of step with the work.
+        </p>
+      </section>
 
       <div class="body">
         <section aria-labelledby="s-list">
-          <h2 class="sec__h" id="s-list"><span class="sec__n">01</span> The list</h2>
+          <h2 class="sec__h" id="s-list"><span class="sec__n">01</span> The list <span class="sec__aside">Newest first</span></h2>
 
           <!-- projects:begin -->
+<div class="regbar" role="group" aria-label="Register summary"><span><b>1</b> sheet</span><span><b>1</b> year</span><span class="regbar__end">Generated from data/projects.csv</span></div>
 <p class="pgroup" id="y2026"><span class="pgroup__n">2026</span><span>1 sheet</span></p>
 <ol class="plist">
-  <li><a href="rectifier.html"><span class="pnum">001</span><span><span class="ptitle">Half-wave rectifier with an LC filter</span><span class="psum">15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz — a 100 mH inductor dividing the fundamental, found in a .tran.</span></span><span class="pmeta">LTSPICE · POWER · REV C</span></a></li>
+  <li><a href="rectifier.html"><span class="pnum"><em>Sheet</em> 001</span><span class="pbody"><span class="ptitle">Half-wave rectifier with an LC filter</span><span class="psum">15 V peak in, 7.75 V out, 0.915 V of ripple at 50 Hz — a 100 mH inductor dividing the fundamental, found in a .tran.</span></span><span class="pmeta"><span class="pmeta__tags">LTSPICE · POWER</span><span class="pmeta__rev">REV C</span></span><span class="pgo" aria-hidden="true">↗</span></a></li>
 </ol>
 <!-- projects:end -->
 
         </section>
       </div>
 
+      <div class="body cols-2-even">
+        <section aria-labelledby="s-admit">
+          <h2 class="sec__h" id="s-admit"><span class="sec__n">02</span> Admission</h2>
+          <ol class="notes">
+            <li><strong>Five sections or no row.</strong>
+              A sheet enters the register when the schematic, specimen data, measured plot, design
+              notes and revision history are all present — not when the circuit first works.</li>
+            <li><strong>Every figure has a source file.</strong>
+              If a number on a sheet cannot be regenerated from something committed here, the sheet
+              is not finished.</li>
+            <li><strong>Revisions are dated, never silent.</strong>
+              Corrections appear as a new revision with the change named, so the record shows what
+              was believed and when.</li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="s-rule">
+          <h2 class="sec__h" id="s-rule"><span class="sec__n">03</span> The rule</h2>
+          <div class="callout">
+            <b>A sheet is complete or absent.</b> There are no half-finished rows and no placeholders
+            for work that might happen. A project earns its sheet — and its place here — when it can
+            be checked by someone else.
+          </div>
+          <p class="fig__cap" style="margin-top:14px">
+            <b>NEXT</b>
+            <span>The register grows one finished sheet at a time. Each new row is added through the
+              generator, never by hand.</span>
+          </p>
+        </section>
+      </div>
+
       <footer class="tb" aria-label="Drawing title block">
-        <div>
-          <span class="tb__k">Project</span>
-          <span class="tb__v">Engineering portfolio</span>
+        <div class="tb__brand">
+          <span class="tb__mark" aria-hidden="true">BG</span>
+          <span class="tb__who">
+            <b>Benjamin G. Genda</b>
+            <em>EEE · Chuka University</em>
+          </span>
         </div>
-        <div>
-          <span class="tb__k">Drawn by</span>
-          <span class="tb__v">B. G. Genda</span>
-        </div>
-        <div>
-          <span class="tb__k">Date</span>
-          <span class="tb__v">2026-12-10</span>
-        </div>
-        <div>
-          <span class="tb__k">Scale</span>
-          <span class="tb__v">1:1</span>
-        </div>
-        <div>
-          <span class="tb__k">Sheet</span>
-          <span class="tb__v accent">INDEX</span>
-        </div>
+        <div><span class="tb__k">Sheet</span><span class="tb__v accent">01 / 02</span></div>
+        <div><span class="tb__k">Revision</span><span class="tb__v">B</span></div>
+        <div><span class="tb__k">Date</span><span class="tb__v">2026-12-11</span></div>
+        <div><span class="tb__k">Scale</span><span class="tb__v">1:1</span></div>
       </footer>
     </div>
   </main>
@@ -78,8 +120,15 @@
 
 <nav class="pagefoot no-print" aria-label="Sheet navigation">
   <span><a href="../index.html">← Cover</a></span>
-  <span>Every sheet is complete or absent</span>
+  <span class="pagefoot__mid">Sheet 01 · Register</span>
+  <span><a href="../commitment.html">Next sheet: Commitment →</a></span>
 </nav>
+
+<footer class="colophon no-print">
+  <span>© 2026 B. G. Genda · Chuka University</span>
+  <span>Drawn in HTML, CSS and SVG · no framework</span>
+  <a href="https://github.com/genda-benjamin/future-engineer">Source ↗</a>
+</footer>
 
 </body>
 </html>

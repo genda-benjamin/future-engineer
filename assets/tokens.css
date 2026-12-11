@@ -6,50 +6,90 @@
 :root {
   color-scheme: light dark;
 
-  /* paper + ink */
-  --surround:   #E6E1D5;
-  --paper:      #F4F1E9;
-  --paper-2:    #EDE9DF;
-  --ink:        #15181C;
-  --ink-2:      #525C66;
-  --ink-3:      #8B939B;
-  --rule:       #BEB6A6;
-  --rule-soft:  #D8D2C4;
+  /* paper + ink ---------------------------------------------------- */
+  --surround:    #DED8CA;
+  --paper:       #F7F3E9;
+  --paper-2:     #EFEADC;
+  --paper-3:     #E5DFCF;
+  --ink:         #121417;
+  --ink-2:       #4C545C;
+  --ink-3:       #5A6269;
+  --ink-4:       #626B73;
+
+  --rule:        #C3BAA6;
+  --rule-soft:   #DCD4C3;
+  --rule-strong: #9C9380;
 
   /* drafting grid, drawn behind every sheet */
-  --grid:       rgba(21, 24, 28, .055);
-  --grid-major: rgba(21, 24, 28, .09);
+  --grid:        rgba(18, 20, 23, .05);
+  --grid-major:  rgba(18, 20, 23, .085);
 
   /* signal colours */
-  --accent:      #B23A0E;   /* measured data, active path, revisions */
-  --accent-wash: rgba(178, 58, 14, .075);
-  --ref:         #1F6F8B;   /* ideal / reference / simulated */
-  --ok:          #2E6B4B;
+  --accent:       #B23A0E;   /* measured data, active path, revisions */
+  --accent-deep:  #852905;
+  --accent-wash:  rgba(178, 58, 14, .075);
+  --accent-line:  rgba(178, 58, 14, .28);
+  --ref:          #1F6F8B;   /* ideal / reference / simulated */
+  --ok:           #2E6B4B;
 
-  /* type */
-  --sans: ui-sans-serif, "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: ui-monospace, "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  /* type ----------------------------------------------------------- */
+  --sans: "IBM Plex Sans", ui-sans-serif, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --serif: "IBM Plex Serif", "Iowan Old Style", Georgia, serif;
 
-  --sheet-w: 1120px;
+  --t-2xs: 10.5px;
+  --t-xs:  11.5px;
+  --t-sm:  12.5px;
+  --t-base: 15px;
+  --t-md:  16.5px;
+  --t-lg:  19px;
+  --t-xl:  clamp(22px, 2.4vw, 27px);
+  --t-2xl: clamp(28px, 3.6vw, 40px);
+  --t-3xl: clamp(34px, 5.4vw, 62px);
+
+  --lh-tight: 1.06;
+  --lh-body: 1.62;
+
+  /* geometry ------------------------------------------------------- */
+  --sheet-w: 1200px;
+  --pad-x: clamp(18px, 3.6vw, 46px);
+  --pad-y: clamp(22px, 3.2vw, 40px);
+  --gap-s: 8px;
+  --gap-m: 16px;
+  --gap-l: 28px;
+  --gap-xl: clamp(34px, 5vw, 60px);
+
   --hair: 1px;
+  --border: 1.5px;
+
+  --shadow: 0 30px 70px -38px rgba(0, 0, 0, .55), 0 2px 4px -2px rgba(0, 0, 0, .12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surround:   #0B0E11;
-    --paper:      #12151A;
-    --paper-2:    #171B21;
-    --ink:        #E7E2D6;
-    --ink-2:      #97A1AB;
-    --ink-3:      #6B7681;
-    --rule:       #2C333B;
-    --rule-soft:  #232930;
+    --surround:    #080A0C;
+    --paper:       #101317;
+    --paper-2:     #161A1F;
+    --paper-3:     #1D2228;
+    --ink:         #ECE6D8;
+    --ink-2:       #A6AFB8;
+    --ink-3:       #96A0AA;
+    --ink-4:       #7E8892;
 
-    --grid:       rgba(231, 226, 214, .045);
-    --grid-major: rgba(231, 226, 214, .07);
+    --rule:        #2E353D;
+    --rule-soft:   #232A31;
+    --rule-strong: #414A54;
 
-    --accent:      #F97316;
-    --accent-wash: rgba(249, 115, 22, .10);
-    --ref:         #5FA8C4;
+    --grid:        rgba(236, 230, 216, .04);
+    --grid-major:  rgba(236, 230, 216, .07);
+
+    --accent:       #F4732A;
+    --accent-deep:  #FFA36B;
+    --accent-wash:  rgba(244, 115, 42, .10);
+    --accent-line:  rgba(244, 115, 42, .32);
+    --ref:          #6CB4CF;
+    --ok:           #6FBF94;
+
+    --shadow: 0 30px 70px -34px rgba(0, 0, 0, .9), 0 2px 4px -2px rgba(0, 0, 0, .5);
   }
 }

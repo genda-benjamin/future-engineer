@@ -27,6 +27,16 @@ def plural(n, one, many):
     return f"{n} {one if n == 1 else many}"
 
 
+def split_meta(meta):
+    """'LTSPICE · POWER · REV C' -> ('LTSPICE · POWER', 'REV C')."""
+    parts = [p.strip() for p in meta.split("·") if p.strip()]
+    if not parts:
+        return "", ""
+    if len(parts) == 1:
+        return "", parts[0]
+    return " · ".join(parts[:-1]), parts[-1]
+
+
 def main():
     with SOURCE.open(encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader(fh) if r.get("id")]
@@ -37,6 +47,14 @@ def main():
 
     out = []
     years = sorted(by_year, reverse=True)
+
+    out.append(
+        f'<div class="regbar" role="group" aria-label="Register summary">'
+        f'<span><b>{len(rows)}</b> {"sheet" if len(rows) == 1 else "sheets"}</span>'
+        f'<span><b>{len(years)}</b> {"year" if len(years) == 1 else "years"}</span>'
+        f'<span class="regbar__end">Generated from data/projects.csv</span>'
+        f'</div>'
+    )
 
     # jump bar, only worth its own line when there is more than one year
     if len(years) > 1:
@@ -56,12 +74,19 @@ def main():
         )
         out.append('<ol class="plist">')
         for r in group:
+            tags, rev = split_meta(r.get("meta", ""))
+            meta = ""
+            if tags:
+                meta += f'<span class="pmeta__tags">{html.escape(tags)}</span>'
+            if rev:
+                meta += f'<span class="pmeta__rev">{html.escape(rev)}</span>'
             out.append(
                 f'  <li><a href="{html.escape(r["file"], quote=True)}">'
-                f'<span class="pnum">{html.escape(r["id"])}</span>'
-                f'<span><span class="ptitle">{html.escape(r["title"])}</span>'
+                f'<span class="pnum"><em>Sheet</em> {html.escape(r["id"])}</span>'
+                f'<span class="pbody"><span class="ptitle">{html.escape(r["title"])}</span>'
                 f'<span class="psum">{html.escape(r["summary"])}</span></span>'
-                f'<span class="pmeta">{html.escape(r["meta"])}</span>'
+                f'<span class="pmeta">{meta}</span>'
+                f'<span class="pgo" aria-hidden="true">↗</span>'
                 f'</a></li>'
             )
         out.append("</ol>")

@@ -9,10 +9,15 @@ Live: **https://genda-benjamin.github.io/future-engineer/**
 
 | | Page | What it holds |
 |---|---|---|
-| 00 | `index.html` | cover: who, why the work is drawn |
-| — | `projects/index.html` | the list — one row per finished project, newest first, generated from `data/projects.csv` |
-| 01 | `projects/rectifier.html` | half-wave rectifier with an LC filter — schematic, netlist, waveform, notes, revisions |
-| — | `commitment.html` | adopted commitments, fully cited (first: the Hippocratic Oath for Scientists, Engineers, and Executives) |
+| 00 | `index.html` | cover: who drew the set, how one sheet is put together, the standard of work |
+| 01 | `projects/index.html` | the register — one row per finished project, newest first, generated from `data/projects.csv` |
+| 01.1 | `projects/rectifier.html` | half-wave rectifier with an LC filter — schematic, netlist, waveform, notes, revisions |
+| 02 | `commitment.html` | adopted commitments, reproduced in full and cited to the page |
+| — | `404.html` | sheet not issued — the only page that is not part of the set |
+
+The three tabs — **Cover · Projects · Commitment** — are the whole set. A project enters the
+register only when its five sections are finished, and the register is regenerated from the CSV,
+never edited by hand.
 
 ## The shape of a sheet
 
@@ -24,21 +29,42 @@ Five sections, always, in this order:
 4. **Design notes** — what the numbers mean, in plain sentences.
 5. **Revision history** — dated, with the change named.
 
+Every sheet closes with a title block, and every page with a page foot carrying its sheet number.
+
+## Design
+
+The site is a drawing sheet rather than a web page: warm paper, a drafting grid, hairline rules,
+numbered section plates, framed figures and a title block. Type is set in IBM Plex — Sans for
+text, Mono for labels and data, Serif for the adopted oath texts.
+
+- **Self-contained.** All fonts are served from `assets/fonts/`; there is no runtime request to a
+  font CDN, no framework, no JavaScript and no build step for the pages.
+- **Light and dark.** Colours are CSS custom properties in `assets/tokens.css`. Dark values are
+  selected with `prefers-color-scheme`, so the sheet re-inks without a toggle or a script.
+- **Responsive.** The sheet collapses to one column under 900 px; tabs stay reachable and wide
+  figures scroll rather than push the page sideways.
+- **Print matters.** The sheet is laid out for A4, with the title block and revision table intact;
+  only navigation and the colophon are `no-print`.
+
 ## Repository map
 
 ```
-index.html                 cover
-commitment.html            adopted commitments, cited
-projects/index.html        generated project list (do not hand-edit the list block)
-projects/rectifier.html    sheet 01
-assets/tokens.css          paper, ink, accent — light and dark in one file
-assets/sheet.css           sheet frame, layout, title block, print
+index.html                 cover (sheet 00)
+commitment.html            adopted commitments, cited (sheet 02)
+projects/index.html        generated register (do not hand-edit the list block)
+projects/rectifier.html    sheet 01.1
+404.html                   not-issued page
+assets/fonts.css           @font-face rules for the self-hosted Plex faces
+assets/fonts/              woff2 files + OFL.txt
+assets/tokens.css          paper, ink, accent, type scale — light and dark in one file
+assets/sheet.css           sheet frame, components, layout, print
 assets/schematic.css       the drawing language: wires, parts, arrows
 assets/gen/rectifier.svg   generated figure — do not hand-edit
 assets/gen/rectification.png  poster frame cut from the recording
-data/projects.csv          the project register the list is generated from
+assets/favicon.svg         diode mark
+data/projects.csv          the register the project list is generated from
 data/*.csv, stats.json     the reduced data the sheet quotes
-gen/*.py                   the scripts that write assets/gen/*
+gen/*.py                   the scripts that write assets/gen/* and the register
 ```
 
 ## Rebuilding
@@ -55,6 +81,9 @@ start-up points and 900 steady-state points and measures what the sheet quotes: 
 0.915 V pk-pk ripple, 31 ms settling. Those numbers live in `data/rectifier_stats.json`; the
 sheet is wrong if it ever disagrees with them.
 
+`gen/projects.py` rewrites only the block between `<!-- projects:begin -->` and
+`<!-- projects:end -->`, so the page shell can be edited without losing the generated rows.
+
 ## Method notes
 
 - **SVG text stays text.** Axis labels are real `<text>`, so they select, scale and print as vectors.
@@ -62,11 +91,15 @@ sheet is wrong if it ever disagrees with them.
   attributes; colours go through classes so light and dark both work.
 - **`<img>` for plots, inline `<svg>` for schematics.** A plot carries its own style block because
   an `<img>` document cannot see the page's variables; a schematic is inline so page CSS applies.
-- **Print is the medium.** A4, title block, revision table. Only the footer navigation is `no-print`.
+- **No silent revisions.** Every correction is a new lettered revision with the change named; the
+  sheet shows what was believed and when.
+- **Sources are part of the drawing.** A claim without an author, a publisher and a checkable
+  address is not admitted to the commitment sheet.
 
 ## Deploying
 
-Static files, no build step; GitHub Pages serves the repository root from `main`.
+Static files, no build step; GitHub Pages serves the repository root from `main`. `404.html` uses
+a `<base>` pointing at `/future-engineer/` because Pages serves it for arbitrary missing paths.
 
 ```bash
 git push origin main
@@ -75,3 +108,4 @@ git push origin main
 ## Credits
 
 Benjamin Garama Genda · Chuka University · B. G. Genda on the title block.
+IBM Plex is licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).

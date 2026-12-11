@@ -3,90 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>B. G. Genda — engineering work, drawn</title>
-<meta name="description" content="An electrical and electronic engineering portfolio kept as drawing sheets: the schematic, the netlist, the measured plot and the revision history of one project at a time.">
+<title>Benjamin G. Genda — engineering, drawn to be checked</title>
+<meta name="description" content="The engineering portfolio of Benjamin G. Genda, electrical and electronic engineering student at Chuka University. Each project is kept as a drawing sheet: schematic, specimen data, measured plot, design notes and revision history.">
+<meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/tokens.css">
 <link rel="stylesheet" href="assets/sheet.css">
 <link rel="stylesheet" href="assets/schematic.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the sheet</a>
+
 <div class="stack">
   <nav class="tabs no-print" aria-label="Sections">
-    <a class="tab is-current" href="./" aria-current="page">Cover</a>
-    <a class="tab" href="projects/">Projects</a>
-    <a class="tab" href="commitment.html">Commitment</a>
+    <a class="tab is-current" href="./" aria-current="page"><span class="tab__n">00</span>Cover</a>
+    <a class="tab" href="projects/"><span class="tab__n">01</span>Projects</a>
+    <a class="tab" href="commitment.html"><span class="tab__n">02</span>Commitment</a>
+    <span class="tabs__set" aria-hidden="true">Drawing set · 2026</span>
   </nav>
 
-<main class="sheet" aria-labelledby="title">
-  <div class="sheet__inner">
+  <main class="sheet" id="main" aria-labelledby="title">
+    <div class="sheet__inner">
 
-    <header class="sheet__head">
-      <span><b>COVER</b> <span aria-hidden="true">/</span> <span class="stamp">B. G. GENDA · EEE</span></span>
-      <span>PORTFOLIO <span aria-hidden="true">·</span> REV B <span aria-hidden="true">·</span> 2026-12-10</span>
-    </header>
+      <header class="sheet__head">
+        <span class="sheet__brand">
+          <span class="sheet__mark" aria-hidden="true">BG</span>
+          <span class="sheet__name">
+            <b>Benjamin G. Genda</b>
+            <span>Electrical &amp; Electronic Engineering · Chuka University</span>
+          </span>
+        </span>
+        <span class="sheet__meta">
+          <span><b>Cover</b> <span aria-hidden="true">/</span> 00</span>
+          <span class="stamp">Rev D · 2026-12-11</span>
+        </span>
+      </header>
 
-    <p class="kicker">Chuka University · Electrical &amp; Electronic Engineering</p>
-    <h1 class="sheet__title" id="title">I keep my engineering work as drawings.</h1>
-    <p class="sheet__sub">
-      I am Benjamin Genda, an electrical and electronic engineering student. This is not a gallery of
-      finished things — it is the working record of them: the circuit I drew, the netlist I ran, the
-      export I had to cut down, and the sheet where the numbers finally agree. One project, drawn the
-      way a draughtsman would: a schematic, a title block, a revision table, a scale.
-    </p>
+      <section class="cover" aria-labelledby="title">
+        <div class="cover__lede">
+          <p class="kicker">Portfolio · 2026</p>
+          <h1 class="sheet__title" id="title">Engineering, drawn to be checked.</h1>
+          <p class="sheet__sub">
+            I am Benjamin Genda, an electrical and electronic engineering student at Chuka University.
+            I keep each project as a drawing sheet rather than a gallery caption: the schematic, the
+            data behind it, the measured plot, the design notes and the revision history — so every
+            number can be traced to the file that produced it, and every error is dated rather than
+            quietly overwritten.
+          </p>
+          <div class="actions no-print">
+            <a class="btn btn--solid" href="projects/">Open the drawing set <span aria-hidden="true">→</span></a>
+            <a class="btn" href="commitment.html">Read the commitments</a>
+          </div>
+        </div>
 
-    <div class="callout" style="margin-top:22px">
-      <b>Finished sheets live under the Projects tab.</b> The standard they are drawn to is on the
-      <a class="lnk" href="commitment.html">Commitment</a> tab.
-    </div>
-
-    <!-- ------------------------------------------------------- motives -->
-    <div class="body">
-      <section aria-labelledby="s-why">
-        <h2 class="sec__h" id="s-why"><span class="sec__n">01</span> Why like this</h2>
-        <ol class="notes">
-          <li><strong>Simulate before you solder.</strong>
-            A wrong component value is cheapest to find in a solver, in an evening, long before a
-            bench and a meter are available — and after it is soldered, it is no longer cheap.</li>
-          <li><strong>A number should have a file behind it.</strong>
-            Every figure here comes from something committed to the repository. If the sheet and the
-            export ever disagree, the sheet is wrong.</li>
-          <li><strong>A drawing is an argument.</strong>
-            The axes you choose, the interval you shade, the ripple you refuse to smooth over — those
-            are engineering decisions. A screenshot of a plot window hides them.</li>
-          <li><strong>Finish one thing properly.</strong>
-            A complete sheet with a revision table is worth more than five half-started folders.
-            The next project gets its own sheet when it earns one.</li>
-        </ol>
+        <aside class="idcard" aria-label="Sheet identification">
+          <div class="idcard__h"><span>Title block</span><span>00 / 02</span></div>
+          <dl>
+            <div><dt>Drawn by</dt><dd>B. G. Genda</dd></div>
+            <div><dt>Discipline</dt><dd>Electrical &amp; electronic</dd></div>
+            <div><dt>Institution</dt><dd>Chuka University</dd></div>
+            <div><dt>Standard</dt><dd>Five sections, one sheet</dd></div>
+            <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Open for review</dd></div>
+            <div><dt>Source</dt><dd><a class="lnk" href="https://github.com/genda-benjamin/future-engineer">genda-benjamin/future-engineer ↗</a></dd></div>
+          </dl>
+        </aside>
       </section>
-    </div>
 
-    <footer class="tb" aria-label="Drawing title block">
-      <div>
-        <span class="tb__k">Project</span>
-        <span class="tb__v">Engineering portfolio</span>
+      <!-- ------------------------------------------------------- contents -->
+      <div class="body">
+        <section aria-labelledby="s-contents">
+          <h2 class="sec__h" id="s-contents"><span class="sec__n">01</span> In this set <span class="sec__aside">Three sheets</span></h2>
+
+          <ol class="contents">
+            <li>
+              <a href="./" aria-current="page">
+                <span class="contents__n">00</span>
+                <span class="contents__t">
+                  <b>Cover</b>
+                  <span>Who drew the set, the standard it is drawn to, and how one sheet is put together.</span>
+                </span>
+                <span class="contents__go">You are here</span>
+              </a>
+            </li>
+            <li>
+              <a href="projects/">
+                <span class="contents__n">01</span>
+                <span class="contents__t">
+                  <b>Projects</b>
+                  <span>Every finished sheet, newest first — one row per project, generated from the register so it cannot drift.</span>
+                </span>
+                <span class="contents__go">Open <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a href="commitment.html">
+                <span class="contents__n">02</span>
+                <span class="contents__t">
+                  <b>Commitment</b>
+                  <span>The oaths and codes this work is held to, reproduced in full and cited to the page.</span>
+                </span>
+                <span class="contents__go">Read <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          </ol>
+        </section>
       </div>
-      <div>
-        <span class="tb__k">Drawn by</span>
-        <span class="tb__v">B. G. Genda</span>
+
+      <!-- ------------------------------------------------------- anatomy -->
+      <div class="body">
+        <section aria-labelledby="s-anat">
+          <h2 class="sec__h" id="s-anat"><span class="sec__n">02</span> Anatomy of a sheet <span class="sec__aside">Fig. 0.1</span></h2>
+
+          <figure class="figure">
+            <div class="figure__frame">
+              <div class="figure__bar"><span>Fig. 0.1</span><span>Sheet layout · five sections</span></div>
+              <div class="figure__body figure__body--flush figure__scroll">
+                <svg class="anat" viewBox="0 0 640 440" role="img" aria-labelledby="anat-t anat-d">
+                  <title id="anat-t">Anatomy of one drawing sheet</title>
+                  <desc id="anat-d">A sheet divided into a header, schematic, specimen data, measured plot, design notes, revision history and title block. The five numbered sections appear in reading order, with the title block along the bottom edge.</desc>
+
+                  <rect class="anat__sheet" x="0.75" y="0.75" width="638.5" height="438.5"/>
+                  <rect class="anat__frame" x="9" y="9" width="622" height="422"/>
+
+                  <!-- header -->
+                  <text class="anat__micro" x="20" y="28">SHEET 01 / POWER ELECTRONICS</text>
+                  <text class="anat__micro" x="620" y="28" text-anchor="end">REV C · 2026-12-10</text>
+                  <line class="anat__rule" x1="9" y1="40" x2="631" y2="40"/>
+
+                  <!-- 01 schematic -->
+                  <rect class="anat__zone" x="20" y="50" width="364" height="210"/>
+                  <text class="anat__n" x="32" y="70">01</text>
+                  <text class="anat__t" x="54" y="70">SCHEMATIC</text>
+
+                  <circle class="anat__part" cx="58" cy="164" r="16"/>
+                  <path class="anat__wire" d="M52 164 C55 156 58 156 61 164 C64 172 67 172 70 164"/>
+                  <path class="anat__wire" d="M58 148 V104 H110"/>
+                  <path class="anat__part" d="M110 96 L110 112 L128 104 Z"/>
+                  <path class="anat__part" d="M128 96 V112"/>
+                  <path class="anat__wire" d="M128 104 H150"/>
+                  <path class="anat__part" d="M150 104 A8 8 0 0 1 166 104 A8 8 0 0 1 182 104 A8 8 0 0 1 198 104 A8 8 0 0 1 214 104"/>
+                  <path class="anat__wire" d="M214 104 H320"/>
+                  <path class="anat__wire" d="M320 104 V150 M320 158 V234"/>
+                  <path class="anat__part" d="M304 150 H336 M304 158 H336"/>
+                  <path class="anat__wire" d="M58 180 V234 H320"/>
+                  <text class="anat__micro" x="58" y="210" text-anchor="middle">15 Vpk</text>
+                  <text class="anat__micro" x="58" y="221" text-anchor="middle">50 Hz</text>
+                  <text class="anat__micro" x="125" y="86" text-anchor="middle">1N4148</text>
+                  <text class="anat__micro" x="182" y="86" text-anchor="middle">100 mH</text>
+                  <text class="anat__micro" x="320" y="142" text-anchor="middle">1000 µF</text>
+
+                  <!-- 02 specimen data -->
+                  <rect class="anat__zone" x="394" y="50" width="226" height="210"/>
+                  <text class="anat__n" x="406" y="70">02</text>
+                  <text class="anat__t" x="428" y="70">SPECIMEN DATA</text>
+                  <text class="anat__micro" x="406" y="94">V1 in 0 SINE(0 15 50)</text>
+                  <text class="anat__micro" x="406" y="108">D1 in n1 DRECT</text>
+                  <text class="anat__micro" x="406" y="122">L1 n1 out 100m</text>
+                  <text class="anat__micro" x="406" y="136">C1 out 0 1000u</text>
+                  <text class="anat__micro" x="406" y="150">.tran 0 300m 0 20u</text>
+                  <line class="anat__rule" x1="406" y1="168" x2="608" y2="168"/>
+                  <text class="anat__micro" x="406" y="188">SOLVER · LTSPICE 24.1</text>
+                  <text class="anat__micro" x="406" y="202">SAMPLES · 544,886</text>
+                  <text class="anat__micro" x="406" y="216">COMMITTED · 2,400 PTS</text>
+
+                  <!-- 03 measured plot -->
+                  <rect class="anat__zone anat__zone--hot" x="20" y="270" width="600" height="80"/>
+                  <text class="anat__n" x="32" y="290">03</text>
+                  <text class="anat__t" x="54" y="290">MEASURED PLOT</text>
+                  <path class="anat__sig" d="M40 318 q8.75 -18 17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0 t17.5 0"/>
+                  <path class="anat__sig2" d="M40 310 q35 -6 70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0 t70 0"/>
+                  <line class="anat__rule" x1="40" y1="338" x2="600" y2="338"/>
+                  <text class="anat__micro" x="600" y="346" text-anchor="end">0 – 200 ms</text>
+
+                  <!-- 04 notes, 05 revisions -->
+                  <rect class="anat__zone" x="20" y="360" width="364" height="34"/>
+                  <text class="anat__n" x="32" y="381">04</text>
+                  <text class="anat__t" x="54" y="381">DESIGN NOTES</text>
+                  <line class="anat__ruleline" x1="150" y1="369" x2="368" y2="369"/>
+                  <line class="anat__ruleline" x1="150" y1="377" x2="368" y2="377"/>
+                  <line class="anat__ruleline" x1="150" y1="385" x2="300" y2="385"/>
+
+                  <rect class="anat__zone" x="394" y="360" width="226" height="34"/>
+                  <text class="anat__n" x="406" y="381">05</text>
+                  <text class="anat__t" x="428" y="381">REVISIONS</text>
+                  <text class="anat__micro" x="516" y="369">A · 12-05</text>
+                  <text class="anat__micro" x="516" y="377">B · 12-05</text>
+                  <text class="anat__micro" x="516" y="385">C · 12-10</text>
+
+                  <!-- title block -->
+                  <rect class="anat__tb" x="20" y="400" width="600" height="28"/>
+                  <line class="anat__rule" x1="400" y1="400" x2="400" y2="428"/>
+                  <line class="anat__rule" x1="480" y1="400" x2="480" y2="428"/>
+                  <line class="anat__rule" x1="540" y1="400" x2="540" y2="428"/>
+                  <text class="anat__tbt" x="30" y="414">B. G. GENDA</text>
+                  <text class="anat__tbt" x="30" y="424">EEE · CHUKA UNIVERSITY</text>
+                  <text class="anat__tbt" x="410" y="418">SHEET 01</text>
+                  <text class="anat__tbt" x="490" y="418">REV C</text>
+                  <text class="anat__tbt" x="550" y="418">2026-12-10</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="fig__cap">
+              <b>FIG. 0.1</b>
+              <span>Five sections, always in this order. The header fixes the sheet number and revision;
+                the title block repeats them at the bottom edge, where a drawing is checked.</span>
+            </figcaption>
+          </figure>
+        </section>
       </div>
-      <div>
-        <span class="tb__k">Date</span>
-        <span class="tb__v">2026-12-10</span>
+
+      <!-- ------------------------------------------------------- standard -->
+      <div class="body">
+        <section aria-labelledby="s-why">
+          <h2 class="sec__h" id="s-why"><span class="sec__n">03</span> Standard of work</h2>
+          <ol class="notes notes--2">
+            <li><strong>Simulate before you solder.</strong>
+              A wrong component value is cheapest to find in a solver, in an evening, long before a
+              bench and a meter are available — and after it is soldered, it is no longer cheap.</li>
+            <li><strong>A number should have a file behind it.</strong>
+              Every figure here comes from something committed to the repository. If the sheet and the
+              export ever disagree, the sheet is wrong.</li>
+            <li><strong>A drawing is an argument.</strong>
+              The axes you choose, the interval you shade, the ripple you refuse to smooth over — those
+              are engineering decisions. A screenshot of a plot window hides them.</li>
+            <li><strong>Finish one thing properly.</strong>
+              A complete sheet with a revision table is worth more than five half-started folders.
+              The next project gets its own sheet when it earns one.</li>
+          </ol>
+        </section>
       </div>
-      <div>
-        <span class="tb__k">Scale</span>
-        <span class="tb__v">1:1</span>
-      </div>
-      <div>
-        <span class="tb__k">Sheet</span>
-        <span class="tb__v accent">00 / 01</span>
-      </div>
-    </footer>
-  </div>
-</main>
+
+      <footer class="tb" aria-label="Drawing title block">
+        <div class="tb__brand">
+          <span class="tb__mark" aria-hidden="true">BG</span>
+          <span class="tb__who">
+            <b>Benjamin G. Genda</b>
+            <em>EEE · Chuka University</em>
+          </span>
+        </div>
+        <div><span class="tb__k">Sheet</span><span class="tb__v accent">00 / 02</span></div>
+        <div><span class="tb__k">Revision</span><span class="tb__v">D</span></div>
+        <div><span class="tb__k">Date</span><span class="tb__v">2026-12-11</span></div>
+        <div><span class="tb__k">Scale</span><span class="tb__v">1:1</span></div>
+      </footer>
+    </div>
+  </main>
 </div>
+
+<nav class="pagefoot no-print" aria-label="Sheet navigation">
+  <span><a href="projects/">Next sheet: Projects →</a></span>
+  <span class="pagefoot__mid">Sheet 00 · Cover</span>
+</nav>
+
+<footer class="colophon no-print">
+  <span>© 2026 B. G. Genda · Chuka University</span>
+  <span>Drawn in HTML, CSS and SVG · no framework</span>
+  <a href="https://github.com/genda-benjamin/future-engineer">Source ↗</a>
+</footer>
 
 </body>
 </html>

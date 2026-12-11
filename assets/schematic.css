@@ -34,10 +34,10 @@
 .gnd { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 
 /* text inside a drawing */
-.lbl  { font: 11px/1 var(--mono); fill: var(--ink-2); }
+.lbl  { font: 400 11px/1 var(--mono); fill: var(--ink-2); }
 .val  { font: 600 11.5px/1 var(--mono); fill: var(--ink); }
 .ref  { font: 500 9px/1 var(--mono); letter-spacing: .16em; fill: var(--ink-3); }
-.note { font: 10px/1.4 var(--mono); fill: var(--ink-2); }
+.note { font: 400 10px/1.4 var(--mono); fill: var(--ink-2); }
 
 /* thin annotation leader: a line from the label to the node it talks about */
 .leader { fill: none; stroke: var(--ink-3); stroke-width: .85; }
@@ -74,8 +74,8 @@
   letter-spacing: .1em;
   fill: var(--ink);
 }
-.blk .blk-s { font: 10.5px/1.35 var(--mono); fill: var(--ink-2); }
-.blk .blk-x { font: 9px/1 var(--mono); letter-spacing: .14em; fill: var(--ink-3); }
+.blk .blk-s { font: 400 10.5px/1.35 var(--mono); fill: var(--ink-2); }
+.blk .blk-x { font: 500 9px/1 var(--mono); letter-spacing: .14em; fill: var(--ink-3); }
 .blk .blk-x--hot { fill: var(--accent); }
 .blk--main rect.shell { fill: var(--paper); stroke-width: 2; }
 .blk .blk-me {

@@ -5,139 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Half-wave rectifier with an LC filter · B. G. Genda</title>
 <meta name="description" content="A 15 Vpk, 50 Hz half-wave rectifier simulated in LTspice: 544,886 samples, 7.75 V DC, 0.915 V ripple, and why the inductor costs you half the peak.">
+<meta name="theme-color" content="#F7F3E9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101317" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/tokens.css">
 <link rel="stylesheet" href="../assets/sheet.css">
 <link rel="stylesheet" href="../assets/schematic.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to the sheet</a>
+
 <div class="stack">
   <nav class="tabs no-print" aria-label="Sections">
-    <a class="tab" href="../index.html">Cover</a>
-    <a class="tab is-current" href="./" aria-current="page">Projects</a>
-    <a class="tab" href="../commitment.html">Commitment</a>
+    <a class="tab" href="../index.html"><span class="tab__n">00</span>Cover</a>
+    <a class="tab is-current" href="./" aria-current="page"><span class="tab__n">01</span>Projects</a>
+    <a class="tab" href="../commitment.html"><span class="tab__n">02</span>Commitment</a>
+    <span class="tabs__set" aria-hidden="true">Drawing set · 2026</span>
   </nav>
 
-<main class="sheet" aria-labelledby="title">
-  <div class="sheet__inner">
+  <main class="sheet" id="main" aria-labelledby="title">
+    <div class="sheet__inner">
 
-    <header class="sheet__head">
-      <span><b>SHEET 01</b> <span aria-hidden="true">/</span> <span class="stamp">POWER ELECTRONICS</span></span>
-      <span>HALF-WAVE RECTIFIER <span aria-hidden="true">·</span> REV C <span aria-hidden="true">·</span> 2026-12-10</span>
-    </header>
+      <header class="sheet__head">
+        <span class="sheet__brand">
+          <span class="sheet__mark" aria-hidden="true">BG</span>
+          <span class="sheet__name">
+            <b>Benjamin G. Genda</b>
+            <span>Electrical &amp; Electronic Engineering · Chuka University</span>
+          </span>
+        </span>
+        <span class="sheet__meta">
+          <span><b>Sheet 01.1</b> <span aria-hidden="true">/</span> Power electronics</span>
+          <span class="stamp">Rev D · 2026-12-11</span>
+        </span>
+      </header>
 
-    <p class="kicker">Fig. 1 — 15 V in, 7.75 V out, and the inductor in between</p>
-    <h1 class="sheet__title" id="title">The rectifier that gives you half of what you expect.</h1>
-    <p class="sheet__sub">
-      A capacitor-input filter would park this output near 14.3 V. This one sits at 7.75 V.
-      Nothing is broken — the 100 mH inductor is doing exactly what an inductor does at 50 Hz,
-      and the simulation is where I found out.
-    </p>
+      <section class="hero" aria-labelledby="title">
+        <p class="kicker">Fig. 1 — 15 V in, 7.75 V out, and the inductor in between</p>
+        <h1 class="sheet__title" id="title">The rectifier that gives you half of what you expect.</h1>
+        <p class="sheet__sub">
+          A capacitor-input filter would park this output near 14.3 V. This one sits at 7.75 V.
+          Nothing is broken — the 100 mH inductor is doing exactly what an inductor does at 50 Hz,
+          and the simulation is where I found out.
+        </p>
 
-    <div class="body cols-2">
-
-      <!-- ------------------------------------------------------- schematic -->
-      <section aria-labelledby="s-sch">
-        <h2 class="sec__h" id="s-sch"><span class="sec__n">01</span> Schematic</h2>
-
-        <svg class="sch" viewBox="0 0 560 268" role="img" aria-labelledby="sch-t sch-d">
-          <title id="sch-t">Half-wave rectifier with an LC filter</title>
-          <desc id="sch-d">A 15 volt peak, 50 hertz source feeds a 1N4148 diode, then a 100 millihenry
-          inductor, then a 1000 microfarad capacitor and a 100 ohm load in parallel. The output is taken
-          across the load.</desc>
-
-          <!-- conductors -->
-          <path class="wire" d="M64 126 V70 H140"/>
-          <path class="wire" d="M176 70 H220"/>
-          <path class="wire" d="M300 70 H330 H420 H474"/>
-          <path class="wire" d="M64 174 V240 H420"/>
-          <path class="wire" d="M330 70 V120"/>
-          <path class="wire" d="M330 180 V240"/>
-          <path class="wire" d="M420 70 V132"/>
-          <path class="wire" d="M420 168 V240"/>
-
-          <!-- source -->
-          <g class="part">
-            <title>V1 — 15 V peak, 50 Hz</title>
-            <circle class="comp" cx="64" cy="150" r="24"/>
-            <path class="wire" d="M52 150 C56 139 60 139 64 150 C68 161 72 161 76 150"/>
-          </g>
-
-          <!-- diode -->
-          <g class="part">
-            <title>D1 — 1N4148, forward drop about 0.7 V</title>
-            <path class="comp" d="M140 56 L140 84 L176 70 Z"/>
-            <path class="comp" d="M176 56 V84"/>
-          </g>
-
-          <!-- inductor -->
-          <g class="part">
-            <title>L1 — 100 mH</title>
-            <path class="comp" d="M220 70 A10 10 0 0 1 240 70 A10 10 0 0 1 260 70
-                                  A10 10 0 0 1 280 70 A10 10 0 0 1 300 70"/>
-          </g>
-
-          <!-- capacitor -->
-          <g class="part">
-            <title>C1 — 1000 microfarad</title>
-            <path class="comp" d="M398 132 H442"/>
-            <path class="comp" d="M398 168 H442"/>
-          </g>
-
-          <!-- load -->
-          <g class="part">
-            <title>R1 — 100 ohm</title>
-            <path class="comp" d="M330 120 L342 130 L318 140 L342 150 L318 160 L342 170 L330 180"/>
-          </g>
-
-          <!-- ground -->
-          <g class="gnd">
-            <path d="M220 240 H260 M228 246 H252 M236 252 H244"/>
-          </g>
-          <circle class="node" cx="330" cy="240" r="3.2"/>
-          <circle class="node" cx="420" cy="70" r="3.2"/>
-          <circle class="term" cx="482" cy="70" r="4"/>
-
-          <!-- labels -->
-          <text class="ref" x="140" y="38">D1</text>
-          <text class="val" x="140" y="144">1N4148</text>
-
-          <text class="ref" x="260" y="38" text-anchor="middle">L1</text>
-          <text class="val" x="260" y="140" text-anchor="middle">100 mH</text>
-
-          <text class="ref" x="456" y="130">C1</text>
-          <text class="val" x="456" y="148">1000 µF</text>
-
-          <text class="ref" x="352" y="126">R1</text>
-          <text class="val" x="352" y="144">100 Ω</text>
-
-          <text class="ref" x="34" y="140" text-anchor="end">V1</text>
-          <text class="lbl" x="34" y="156" text-anchor="end">15 Vpk</text>
-          <text class="lbl" x="34" y="170" text-anchor="end">50 Hz</text>
-
-          <text class="ref" x="474" y="52" text-anchor="end">V OUT</text>
-
-          <!-- annotations -->
-          <path class="leader" d="M120 100 L150 76"/>
-          <circle class="leader-dot" cx="150" cy="76" r="2.2"/>
-          <text class="note" x="116" y="104" text-anchor="end">one half only</text>
-
-          <path class="leader" d="M300 104 L280 78"/>
-          <circle class="leader-dot" cx="280" cy="78" r="2.2"/>
-          <text class="note" x="306" y="108">XL = 31 Ω at 50 Hz</text>
-        </svg>
-
-        <p class="fig__cap">
-          <b>FIG. 1.1</b>
-          <span>Hover a component for its part. The inductor sits in series, before the capacitor.</span>
+        <dl class="measures" aria-label="Measured results">
+          <div><dt>DC output</dt><dd>7.75<small>V</small></dd></div>
+          <div><dt>Ripple</dt><dd>0.915<small>V pk–pk</small></dd></div>
+          <div><dt>Ripple frequency</dt><dd>50<small>Hz</small></dd></div>
+          <div><dt>Settling</dt><dd>31<small>ms</small></dd></div>
+        </dl>
+        <p class="fig__cap" style="margin-top:10px">
+          <b>MEASURED</b>
+          <span>From 544,886 LTspice samples, reduced to 2,400 committed points. The sheet is wrong
+            if it disagrees with <code>data/rectifier_stats.json</code>.</span>
         </p>
       </section>
 
-      <!-- ------------------------------------------------------- netlist -->
-      <section aria-labelledby="s-net">
-        <h2 class="sec__h" id="s-net"><span class="sec__n">02</span> Netlist</h2>
+      <div class="body cols-2">
 
+        <!-- ------------------------------------------------------- schematic -->
+        <section aria-labelledby="s-sch">
+          <h2 class="sec__h" id="s-sch"><span class="sec__n">01</span> Schematic <span class="sec__aside">LC filter</span></h2>
+
+          <figure class="figure">
+            <div class="figure__frame">
+              <div class="figure__bar"><span>Fig. 1.1</span><span>Circuit · one source, one diode</span></div>
+              <div class="figure__body figure__scroll">
+                <svg class="sch" viewBox="0 0 560 268" role="img" aria-labelledby="sch-t sch-d">
+                  <title id="sch-t">Half-wave rectifier with an LC filter</title>
+                  <desc id="sch-d">A 15 volt peak, 50 hertz source feeds a 1N4148 diode, then a 100 millihenry
+                  inductor, then a 1000 microfarad capacitor and a 100 ohm load in parallel. The output is taken
+                  across the load.</desc>
+
+                  <!-- conductors -->
+                  <path class="wire" d="M64 126 V70 H140"/>
+                  <path class="wire" d="M176 70 H220"/>
+                  <path class="wire" d="M300 70 H330 H420 H474"/>
+                  <path class="wire" d="M64 174 V240 H420"/>
+                  <path class="wire" d="M330 70 V120"/>
+                  <path class="wire" d="M330 180 V240"/>
+                  <path class="wire" d="M420 70 V132"/>
+                  <path class="wire" d="M420 168 V240"/>
+
+                  <!-- source -->
+                  <g class="part">
+                    <title>V1 — 15 V peak, 50 Hz</title>
+                    <circle class="comp" cx="64" cy="150" r="24"/>
+                    <path class="wire" d="M52 150 C56 139 60 139 64 150 C68 161 72 161 76 150"/>
+                  </g>
+
+                  <!-- diode -->
+                  <g class="part">
+                    <title>D1 — 1N4148, forward drop about 0.7 V</title>
+                    <path class="comp" d="M140 56 L140 84 L176 70 Z"/>
+                    <path class="comp" d="M176 56 V84"/>
+                  </g>
+
+                  <!-- inductor -->
+                  <g class="part">
+                    <title>L1 — 100 mH</title>
+                    <path class="comp" d="M220 70 A10 10 0 0 1 240 70 A10 10 0 0 1 260 70
+                                          A10 10 0 0 1 280 70 A10 10 0 0 1 300 70"/>
+                  </g>
+
+                  <!-- capacitor -->
+                  <g class="part">
+                    <title>C1 — 1000 microfarad</title>
+                    <path class="comp" d="M398 132 H442"/>
+                    <path class="comp" d="M398 168 H442"/>
+                  </g>
+
+                  <!-- load -->
+                  <g class="part">
+                    <title>R1 — 100 ohm</title>
+                    <path class="comp" d="M330 120 L342 130 L318 140 L342 150 L318 160 L342 170 L330 180"/>
+                  </g>
+
+                  <!-- ground -->
+                  <g class="gnd">
+                    <path d="M220 240 H260 M228 246 H252 M236 252 H244"/>
+                  </g>
+                  <circle class="node" cx="330" cy="240" r="3.2"/>
+                  <circle class="node" cx="420" cy="70" r="3.2"/>
+                  <circle class="term" cx="482" cy="70" r="4"/>
+
+                  <!-- labels -->
+                  <text class="ref" x="140" y="38">D1</text>
+                  <text class="val" x="140" y="144">1N4148</text>
+
+                  <text class="ref" x="260" y="38" text-anchor="middle">L1</text>
+                  <text class="val" x="260" y="140" text-anchor="middle">100 mH</text>
+
+                  <text class="ref" x="456" y="130">C1</text>
+                  <text class="val" x="456" y="148">1000 µF</text>
+
+                  <text class="ref" x="352" y="126">R1</text>
+                  <text class="val" x="352" y="144">100 Ω</text>
+
+                  <text class="ref" x="34" y="140" text-anchor="end">V1</text>
+                  <text class="lbl" x="34" y="156" text-anchor="end">15 Vpk</text>
+                  <text class="lbl" x="34" y="170" text-anchor="end">50 Hz</text>
+
+                  <text class="ref" x="474" y="52" text-anchor="end">V OUT</text>
+
+                  <!-- annotations -->
+                  <path class="leader" d="M120 100 L150 76"/>
+                  <circle class="leader-dot" cx="150" cy="76" r="2.2"/>
+                  <text class="note" x="116" y="104" text-anchor="end">one half only</text>
+
+                  <path class="leader" d="M300 104 L280 78"/>
+                  <circle class="leader-dot" cx="280" cy="78" r="2.2"/>
+                  <text class="note" x="306" y="108">XL = 31 Ω at 50 Hz</text>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="fig__cap">
+              <b>FIG. 1.1</b>
+              <span>Hover a component for its part. The inductor sits in series, before the capacitor.</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- ------------------------------------------------------- specimen data -->
+        <section aria-labelledby="s-net">
+          <h2 class="sec__h" id="s-net"><span class="sec__n">02</span> Specimen data <span class="sec__aside">LTspice</span></h2>
+
+          <p class="tbl-cap">Netlist — exactly as run</p>
 <pre class="code"><b>* RECTIFIER WITH LC FILTER</b>
 V1 in 0 SINE(0 15 50)
 D1 in n1 DRECT
@@ -149,61 +187,74 @@ R1 out 0 100
 .tran 0 300m 0 20u
 .end</pre>
 
-        <p class="tbl-cap" style="margin-top:18px">Provenance</p>
-        <table class="spec">
-          <tbody>
-            <tr><td>Solver</td><td>LTspice 24.1.10</td><td>trap</td></tr>
-            <tr><td>Samples</td><td class="num">544,886</td><td>27.2 MB raw</td></tr>
-            <tr><td>Window</td><td>0 – 200 ms</td><td>10 cycles</td></tr>
-            <tr><td>Step</td><td>20 µs max</td><td>variable</td></tr>
-            <tr><td>Committed</td><td>2,400 pts</td><td>reduced</td></tr>
-          </tbody>
-        </table>
+          <p class="tbl-cap" style="margin-top:22px">Provenance</p>
+          <table class="spec">
+            <thead>
+              <tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Solver</td><td>LTspice 24.1.10</td><td>trap</td></tr>
+              <tr><td>Samples</td><td class="num">544,886</td><td>27.2 MB raw</td></tr>
+              <tr><td>Window</td><td>0 – 200 ms</td><td>10 cycles</td></tr>
+              <tr><td>Step</td><td>20 µs max</td><td>variable</td></tr>
+              <tr><td>Committed</td><td>2,400 pts</td><td>reduced</td></tr>
+            </tbody>
+          </table>
 
-        <div class="callout" style="margin-top:16px">
-          <b>The 27 MB raw file is not in this repository.</b> <code>gen/reduce_data.py</code>
-          turns it into the 2,400 points that are, and prints the numbers on this sheet.
-        </div>
-      </section>
-    </div>
+          <div class="callout" style="margin-top:18px">
+            <b>The 27 MB raw file is not in this repository.</b> <code>gen/reduce_data.py</code>
+            turns it into the 2,400 points that are, and prints the numbers on this sheet.
+          </div>
+        </section>
+      </div>
 
-    <!-- ------------------------------------------------------- waveform -->
-    <div class="body">
-      <section aria-labelledby="s-wave">
-        <h2 class="sec__h" id="s-wave"><span class="sec__n">03</span> Waveform</h2>
-        <figure>
-          <img class="fig" src="../assets/gen/rectifier.svg" width="720" height="520"
-               alt="Top: 200 ms of start-up, the 15 volt sine in grey and the output settling to 7.75 volts.
-                    Bottom: a 20 ms zoom showing 0.92 volts peak-to-peak ripple at 50 hertz,
-                    with the rising phase shaded.">
-          <p class="fig__cap">
-            <b>FIG. 1.2</b>
-            <span>Generated by <code>gen/rectifier.py</code> from the reduced LTspice export.</span>
-          </p>
-        </figure>
+      <!-- ------------------------------------------------------- measured plot -->
+      <div class="body">
+        <section aria-labelledby="s-wave">
+          <h2 class="sec__h" id="s-wave"><span class="sec__n">03</span> Measured plot <span class="sec__aside">0 – 200 ms</span></h2>
 
-        <figure style="margin-top:28px">
-          <!-- Unlisted link: https://youtu.be/UNHDCq-lRsA -->
-          <a class="plate__media" href="https://youtu.be/UNHDCq-lRsA" target="_blank" rel="noopener"
-             aria-label="Watch the recorded LTspice run on YouTube (unlisted, 49 seconds)">
-            <img src="../assets/gen/rectification.png" width="1280" height="720"
-                 alt="An LTspice window recorded mid-run: the waveform viewer on the left shows the
-                      15 volt input in green and the rectified output in blue, while the schematic
-                      editor on the right shows V1, D1, L1, C1 and R1 and the .tran 300m directive.">
-            <span class="plate__play" aria-hidden="true">
-              <svg viewBox="0 0 58 58">
-                <circle cx="29" cy="29" r="26.6" fill="rgba(9,12,15,.5)"
-                        stroke="currentColor" stroke-width="1.4"/>
-                <path d="M24 18.5 L42 29 L24 39.5 Z" fill="currentColor"/>
-              </svg>
-            </span>
-            <span class="plate__tag">Recorded run · 0:49 · <em>unlisted</em></span>
-          </a>
-          <p class="fig__cap">
-            <b>FIG. 1.3</b>
-            <span>Screen capture of the simulation itself — schematic and probe in the same window.
-              Unlisted copy: <code>youtu.be/UNHDCq-lRsA</code></span>
-          </p>
+          <figure class="figure">
+            <div class="figure__frame">
+              <div class="figure__bar"><span>Fig. 1.2</span><span>LTspice · .tran 300m · 544,886 samples</span></div>
+              <div class="figure__body figure__body--flush">
+                <img class="fig" src="../assets/gen/rectifier.svg" width="720" height="520"
+                     alt="Top: 200 ms of start-up, the 15 volt sine in grey and the output settling to 7.75 volts.
+                          Bottom: a 20 ms zoom showing 0.92 volts peak-to-peak ripple at 50 hertz,
+                          with the rising phase shaded.">
+              </div>
+            </div>
+            <figcaption class="fig__cap">
+              <b>FIG. 1.2</b>
+              <span>Generated by <code>gen/rectifier.py</code> from the reduced LTspice export.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="figure" style="margin-top:32px">
+            <div class="figure__frame">
+              <div class="figure__bar"><span>Fig. 1.3</span><span>Recorded run · 0:49 · unlisted</span></div>
+              <!-- Unlisted link: https://youtu.be/UNHDCq-lRsA -->
+              <a class="plate__media" href="https://youtu.be/UNHDCq-lRsA" target="_blank" rel="noopener"
+                 aria-label="Screen capture · 0:49 — watch the recorded LTspice run on YouTube (unlisted, 49 seconds)">
+                <img src="../assets/gen/rectification.png" width="1280" height="720"
+                     alt="An LTspice window recorded mid-run: the waveform viewer on the left shows the
+                          15 volt input in green and the rectified output in blue, while the schematic
+                          editor on the right shows V1, D1, L1, C1 and R1 and the .tran 300m directive.">
+                <span class="plate__play" aria-hidden="true">
+                  <svg viewBox="0 0 58 58">
+                    <circle cx="29" cy="29" r="26.6" fill="rgba(9,12,15,.5)"
+                            stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M24 18.5 L42 29 L24 39.5 Z" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="plate__tag">Screen capture · <em>0:49</em></span>
+              </a>
+            </div>
+            <figcaption class="fig__cap">
+              <b>FIG. 1.3</b>
+              <span>Screen capture of the simulation itself — schematic and probe in the same window.
+                Unlisted copy: <code>youtu.be/UNHDCq-lRsA</code></span>
+            </figcaption>
+          </figure>
 
           <ol class="shot">
             <li><b>0:00</b><span>One probe on V(n001). The input is a clean 15 V, 50 Hz sine and
@@ -215,80 +266,78 @@ R1 out 0 100
             <li><b>0:37</b><span>Both traces, full 300 ms. The gap between the grey peak at 15 V and
               the blue line at 7.75 V is the whole result of this sheet.</span></li>
           </ol>
-        </figure>
-      </section>
-    </div>
+        </section>
+      </div>
 
-    <!-- ------------------------------------------------------- notes -->
-    <div class="body cols-2-even">
-      <section aria-labelledby="s-notes">
-        <h2 class="sec__h" id="s-notes"><span class="sec__n">04</span> Design notes</h2>
-        <ol class="notes">
-          <li><strong>The inductor is the story, not the capacitor.</strong>
-            At 50 Hz its reactance is 2πfL = 31.4 Ω, in series with a 100 Ω load. It does not just
-            filter ripple — it divides the fundamental, and the DC level falls with it.</li>
-          <li><strong>Half-wave ripples at the line frequency.</strong>
-            Measured 50 Hz, not 100 Hz. If your ripple is at 100 Hz you are looking at a full-wave
-            bridge, whatever the schematic says.</li>
-          <li><strong>0.92 Vpp is a lot for 1000 µF.</strong>
-            The capacitor never reaches the peak because the inductor limits the charging current.
-            More capacitance would not fix this; removing the inductor would.</li>
-          <li><strong>An FFT on this data lies.</strong>
-            LTspice uses a variable timestep, so the samples are not evenly spaced. The spectrum is
-            meaningless until you resample — measuring the peak-to-peak period is honest and exact.</li>
-        </ol>
-      </section>
+      <!-- ------------------------------------------------------- notes -->
+      <div class="body cols-2-even">
+        <section aria-labelledby="s-notes">
+          <h2 class="sec__h" id="s-notes"><span class="sec__n">04</span> Design notes</h2>
+          <ol class="notes">
+            <li><strong>The inductor is the story, not the capacitor.</strong>
+              At 50 Hz its reactance is 2πfL = 31.4 Ω, in series with a 100 Ω load. It does not just
+              filter ripple — it divides the fundamental, and the DC level falls with it.</li>
+            <li><strong>Half-wave ripples at the line frequency.</strong>
+              Measured 50 Hz, not 100 Hz. If your ripple is at 100 Hz you are looking at a full-wave
+              bridge, whatever the schematic says.</li>
+            <li><strong>0.92 Vpp is a lot for 1000 µF.</strong>
+              The capacitor never reaches the peak because the inductor limits the charging current.
+              More capacitance would not fix this; removing the inductor would.</li>
+            <li><strong>An FFT on this data lies.</strong>
+              LTspice uses a variable timestep, so the samples are not evenly spaced. The spectrum is
+              meaningless until you resample — measuring the peak-to-peak period is honest and exact.</li>
+          </ol>
+        </section>
 
-      <section aria-labelledby="s-rev">
-        <h2 class="sec__h" id="s-rev"><span class="sec__n">05</span> Revision history</h2>
-        <table class="spec">
-          <thead>
-            <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>A</td><td>2026-12-05</td><td>netlist, first .tran</td></tr>
-            <tr><td>B</td><td>2026-12-05</td><td>reduced data, sheet layout</td></tr>
-            <tr><td>C</td><td class="num">2026-12-10</td><td>recorded run, unlisted link</td></tr>
-          </tbody>
-        </table>
+        <section aria-labelledby="s-rev">
+          <h2 class="sec__h" id="s-rev"><span class="sec__n">05</span> Revision history</h2>
+          <table class="spec">
+            <thead>
+              <tr><th scope="col">Rev</th><th scope="col">Date</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A</td><td>2026-12-05</td><td>netlist, first .tran</td></tr>
+              <tr><td>B</td><td>2026-12-05</td><td>reduced data, sheet layout</td></tr>
+              <tr><td>C</td><td>2026-12-10</td><td>recorded run, unlisted link</td></tr>
+              <tr><td>D</td><td class="num">2026-12-11</td><td>measured plate, sheet frame, typography</td></tr>
+            </tbody>
+          </table>
 
-        <div class="callout" style="margin-top:16px">
-          <b>Next:</b> run the same source with C only, no L, and overlay both outputs.
-          The gap between the two curves is the inductor's entire argument.
+          <div class="callout" style="margin-top:18px">
+            <b>Next:</b> run the same source with C only, no L, and overlay both outputs.
+            The gap between the two curves is the inductor's entire argument.
+          </div>
+        </section>
+      </div>
+
+      <footer class="tb" aria-label="Drawing title block">
+        <div class="tb__brand">
+          <span class="tb__mark" aria-hidden="true">BG</span>
+          <span class="tb__who">
+            <b>Benjamin G. Genda</b>
+            <em>EEE · Chuka University</em>
+          </span>
         </div>
-      </section>
+        <div><span class="tb__k">Sheet</span><span class="tb__v accent">01.1 / 02</span></div>
+        <div><span class="tb__k">Revision</span><span class="tb__v">D</span></div>
+        <div><span class="tb__k">Date</span><span class="tb__v">2026-12-11</span></div>
+        <div><span class="tb__k">Scale</span><span class="tb__v">1:1</span></div>
+      </footer>
     </div>
-
-    <footer class="tb" aria-label="Drawing title block">
-      <div>
-        <span class="tb__k">Project</span>
-        <span class="tb__v">Rectifier + LC filter</span>
-      </div>
-      <div>
-        <span class="tb__k">Drawn by</span>
-        <span class="tb__v">B. G. Genda</span>
-      </div>
-      <div>
-        <span class="tb__k">Date</span>
-        <span class="tb__v">2026-12-05</span>
-      </div>
-      <div>
-        <span class="tb__k">Scale</span>
-        <span class="tb__v">1:1</span>
-      </div>
-      <div>
-        <span class="tb__k">Sheet</span>
-        <span class="tb__v accent">01 / 01</span>
-      </div>
-    </footer>
-  </div>
-</main>
+  </main>
 </div>
 
 <nav class="pagefoot no-print" aria-label="Sheet navigation">
   <span><a href="./">← All projects</a></span>
-  <span>Sheet 01 <span aria-hidden="true">·</span> rectifier</span>
+  <span class="pagefoot__mid">Sheet 01.1 · Rectifier + LC filter</span>
+  <span><a href="../commitment.html">Next sheet: Commitment →</a></span>
 </nav>
+
+<footer class="colophon no-print">
+  <span>© 2026 B. G. Genda · Chuka University</span>
+  <span>Drawn in HTML, CSS and SVG · no framework</span>
+  <a href="https://github.com/genda-benjamin/future-engineer">Source ↗</a>
+</footer>
 
 </body>
 </html>
